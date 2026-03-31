@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1a1a; background: #fff; font-size: 13px; line-height: 1.65; }
+  .page { padding: 52px 60px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #c0392b; padding-bottom: 20px; margin-bottom: 32px; }
+  .header-left h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+  .header-left .sub { font-size: 12.5px; color: #777; margin-top: 4px; }
+  .header-left .client { font-size: 11px; color: #c0392b; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .header-right { text-align: right; font-size: 11.5px; color: #999; line-height: 1.8; }
+  .header-right strong { color: #555; }
+
+  /* Intro box */
+  .intro { background: #fdf6ec; border-left: 4px solid #e67e22; padding: 13px 18px; border-radius: 0 6px 6px 0; margin-bottom: 30px; font-size: 12.5px; color: #5d4037; }
+
+  /* Priority badge */
+  .priority-row { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 12px; }
+  .badge.red { background: #fdecea; color: #c0392b; }
+  .badge.orange { background: #fdf3e7; color: #e67e22; }
+  .badge.blue { background: #eaf1fb; color: #2471a3; }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .badge.red .dot { background: #c0392b; }
+  .badge.orange .dot { background: #e67e22; }
+  .badge.blue .dot { background: #2471a3; }
+
+  /* Section */
+  .section { margin-bottom: 30px; page-break-inside: avoid; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 7px; border-bottom: 1.5px solid #eee; }
+  .section-num { background: #c0392b; color: #fff; font-size: 11px; font-weight: 700; min-width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .section-title { font-size: 14.5px; font-weight: 700; }
+  .section-tag { margin-left: auto; font-size: 10.5px; font-weight: 600; padding: 2px 9px; border-radius: 10px; }
+  .section-tag.required { background: #fdecea; color: #c0392b; }
+  .section-tag.recommended { background: #fdf3e7; color: #e67e22; }
+  .section-tag.optional { background: #eaf1fb; color: #2471a3; }
+
+  /* Question blocks */
+  .q { margin-bottom: 13px; padding: 11px 14px; border: 1px solid #ececec; border-radius: 6px; background: #fafafa; }
+  .q-text { font-weight: 600; font-size: 12.5px; color: #111; margin-bottom: 4px; }
+  .q-why { font-size: 11.5px; color: #666; margin-bottom: 4px; }
+  .q-why::before { content: "Why: "; font-weight: 600; color: #999; }
+  .q-options { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .q-opt { background: #eee; border-radius: 3px; padding: 2px 7px; font-size: 11px; color: #444; }
+  .q-note { font-size: 11.5px; color: #888; margin-top: 5px; font-style: italic; }
+
+  /* Callout boxes */
+  .callout { border-radius: 7px; padding: 12px 16px; margin: 14px 0; font-size: 12px; }
+  .callout.tip { background: #eafaf1; border: 1px solid #a9dfbf; color: #1e8449; }
+  .callout.warn { background: #fdf3e7; border: 1px solid #f0b27a; color: #784212; }
+  .callout.info { background: #eaf1fb; border: 1px solid #aed6f1; color: #1a5276; }
+  .callout strong { display: block; margin-bottom: 3px; }
+
+  /* Known info table */
+  .known { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+  .known th { background: #f5f5f5; padding: 7px 10px; font-weight: 600; text-align: left; border: 1px solid #e0e0e0; }
+  .known td { padding: 7px 10px; border: 1px solid #e0e0e0; vertical-align: top; }
+  .known td.val { color: #555; }
+  .known tr:nth-child(even) td { background: #fafafa; }
+  .confirmed { color: #27ae60; font-size: 11px; font-weight: 600; }
+  .tbc { color: #e67e22; font-size: 11px; font-weight: 600; }
+
+  /* Footer */
+  .footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid #eee; font-size: 11px; color: #bbb; display: flex; justify-content: space-between; }
+
+  /* Page break helper */
+  .break { page-break-before: always; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="client">7 Elephants Thai — Instagram Chatbot</div>
+      <h1>Client Discovery Questionnaire</h1>
+      <div class="sub">Everything to gather before building and configuring the AI agent</div>
+    </div>
+    <div class="header-right">
+      <strong>Restaurant</strong><br>7 Elephants Thai<br>221 East Broadway, NY 10002<br>info@7ethai.com
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    This document is divided into <strong>Required</strong> (must have before launch), <strong>Recommended</strong> (significantly improves AI quality), and <strong>Optional</strong> (nice to have) sections. Use this as a shared Google Doc or send section by section over email.
+  </div>
+
+  <!-- LEGEND -->
+  <div class="priority-row">
+    <div class="badge red"><div class="dot"></div> Required — blocks launch</div>
+    <div class="badge orange"><div class="dot"></div> Recommended — improves quality</div>
+    <div class="badge blue"><div class="dot"></div> Optional — enhances experience</div>
+  </div>
+
+  <!-- WHAT WE ALREADY KNOW -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">0</div>
+      <div class="section-title">What We Already Know (Confirm or Correct)</div>
+    </div>
+    <table class="known">
+      <tr><th>Field</th><th>Current Value</th><th>Status</th></tr>
+      <tr><td>Restaurant name</td><td class="val">7 Elephants</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Cuisine</td><td class="val">Thai home-style comfort food</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Address</td><td class="val">221 East Broadway, New York, NY 10002</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Hours</td><td class="val">Mon–Fri 11:30 AM – 8:00 PM · Closed weekends</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Phone</td><td class="val">646-752-7940</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Email</td><td class="val">info@7ethai.com</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Delivery platforms</td><td class="val">Grubhub, UberEats, Seamless, DoorDash</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Catering platforms</td><td class="val">CaterCow, EzCater</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Pickup</td><td class="val">Online ordering or phone</td><td><span class="tbc">Confirm</span></td></tr>
+      <tr><td>Dietary options</td><td class="val">Vegan, gluten-free, allergy-friendly available</td><td><span class="tbc">Confirm</span></td></tr>
+    </table>
+    <div class="callout info" style="margin-top:12px;"><strong>Instructions</strong>Please mark each row as ✓ Correct, or write the updated value in the last column. This prevents the AI from confidently stating wrong information.</div>
+  </div>
+
+  <!-- SECTION 1: AGENT PERSONALITY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Agent Personality & Brand Voice</div>
+      <span class="section-tag required">Required</span>
+    </div>
+
+    <div class="q">
+      <div class="q-text">What name should the AI agent use when talking to customers?</div>
+      <div class="q-why">The agent should have a consistent identity — not just say "I'm a chatbot." A name tied to the brand feels more personal.</div>
+      <div class="q-options"><div class="q-opt">Nong (common Thai nickname)</div><div class="q-opt">Elephant (playful brand tie-in)</div><div class="q-opt">7 (simple and on-brand)</div><div class="q-opt">Custom name</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">How would you describe your brand's personality in 3–5 words?</div>
+      <div class="q-why">This shapes every sentence the AI writes — casual vs. formal, warm vs. efficient, playful vs. professional.</div>
+      <div class="q-options"><div class="q-opt">Warm & homey</div><div class="q-opt">Friendly & efficient</div><div class="q-opt">Casual & fun</div><div class="q-opt">Professional & reliable</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">What language(s) should the agent respond in?</div>
+      <div class="q-why">NYC has a very multilingual customer base. Knowing whether to respond in Thai or Spanish when a customer writes in those languages is important.</div>
+      <div class="q-options"><div class="q-opt">English only</div><div class="q-opt">English + detect language automatically</div><div class="q-opt">English + Thai</div><div class="q-opt">English + Spanish</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Should the agent use emojis? If yes, which ones feel on-brand?</div>
+      <div class="q-why">Emojis change the perceived tone significantly. Some brands love 🐘🍜, others find them unprofessional.</div>
+      <div class="q-options"><div class="q-opt">No emojis</div><div class="q-opt">Occasional, minimal</div><div class="q-opt">Yes, enthusiastically</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">How long should the agent's responses be?</div>
+      <div class="q-why">Short answers work for quick questions ("are you open?"). Longer ones work for catering inquiries. Setting a default prevents the AI from over-explaining.</div>
+      <div class="q-options"><div class="q-opt">Very short (1–2 sentences)</div><div class="q-opt">Medium (3–5 sentences)</div><div class="q-opt">Detailed when needed, short otherwise</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Are there phrases or words the agent should NEVER say?</div>
+      <div class="q-why">Brands often have words that feel off — "delectable," "culinary journey," generic food clichés, etc. List anything that sounds wrong for your voice.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">How should the agent refer to the restaurant — "we," "7 Elephants," or "the restaurant"?</div>
+      <div class="q-why">Consistency matters. "We're open until 8" feels different from "7 Elephants is open until 8."</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">When the agent doesn't know an answer, what should it say and who should it direct customers to?</div>
+      <div class="q-why">The AI will occasionally not know — it should have a graceful fallback (phone number, email, or human takeover).</div>
+      <div class="q-note">e.g. "For that, please call us at 646-752-7940 or email info@7ethai.com and we'll get right back to you."</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: MENU & FOOD INFO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Menu & Food Information</div>
+      <span class="section-tag required">Required</span>
+    </div>
+
+    <div class="callout warn"><strong>This is the most important section for AI quality.</strong> The AI will be asked about the menu dozens of times per day. Without accurate menu data in its knowledge base, it will guess — and guess wrong.</div>
+
+    <div class="q">
+      <div class="q-text">Can you share a full, current menu with item names, descriptions, and prices?</div>
+      <div class="q-why">The AI needs this as its primary knowledge source. A PDF, Google Doc, or plain text all work.</div>
+      <div class="q-note">Ideal format: Item name · Description · Price · Dietary tags (V=Vegan, GF=Gluten-Free, S=Spicy)</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Which items are currently your best-sellers or "must-orders"?</div>
+      <div class="q-why">When customers ask "what do you recommend?" the AI needs a confident, specific answer — not a generic one.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Which items are vegan, vegetarian, or gluten-free?</div>
+      <div class="q-why">These are among the most common DM questions for any restaurant. The AI must answer accurately to avoid dietary incidents.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">What are your top allergens, and can customers request modifications?</div>
+      <div class="q-why">Peanuts, shellfish, gluten, soy — Thai food often contains all of these. The AI needs clear guidelines on what can and cannot be modified.</div>
+      <div class="q-options"><div class="q-opt">No modifications</div><div class="q-opt">Some items modifiable</div><div class="q-opt">Most items flexible</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you have spice levels? If so, what are the options and defaults?</div>
+      <div class="q-why">Spice customization is a very common question for Thai restaurants.</div>
+      <div class="q-options"><div class="q-opt">Mild / Medium / Hot / Thai Hot</div><div class="q-opt">1–5 stars</div><div class="q-opt">No spice options</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">How often does the menu change, and will you update the AI when it does?</div>
+      <div class="q-why">The AI's knowledge base must be manually updated when the menu changes. Setting expectations prevents outdated info being given to customers.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Are there seasonal specials or daily/weekly rotating items?</div>
+      <div class="q-why">If yes, we need a process for keeping the AI current on these.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you offer rice box combos, set meals, or lunch specials? What's included?</div>
+      <div class="q-why">Your site mentions "Rice Box with Curry or Sauce" — the AI needs details on how these work, what's included, and the price.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: ORDERING & OPERATIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Ordering, Pickup & Delivery</div>
+      <span class="section-tag required">Required</span>
+    </div>
+
+    <div class="q">
+      <div class="q-text">What is the online ordering link for pickup?</div>
+      <div class="q-why">The AI should direct customers to the exact URL, not just say "order online."</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">What is your typical pickup wait time after an order is placed?</div>
+      <div class="q-why">One of the most-asked questions for quick-service restaurants.</div>
+      <div class="q-options"><div class="q-opt">10–15 min</div><div class="q-opt">15–20 min</div><div class="q-opt">20–30 min</div><div class="q-opt">Depends on order</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Which delivery platforms do you prefer customers to use, and why?</div>
+      <div class="q-why">Some restaurants prefer one platform due to lower fees. The AI should recommend your preferred platform first.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Is your menu the same on all delivery platforms, or are some items exclusive?</div>
+      <div class="q-why">Differences between platforms confuse customers and the AI.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you accept phone orders? If yes, is there a cutoff time?</div>
+      <div class="q-why">Phone: 646-752-7940 is listed — confirm the AI can direct customers to call for orders.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you have a minimum order amount for pickup or delivery?</div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: CATERING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Catering</div>
+      <span class="section-tag recommended">Recommended</span>
+    </div>
+
+    <div class="q">
+      <div class="q-text">What types of catering do you offer (office lunch, events, large parties)?</div>
+      <div class="q-why">Your site lists CaterCow and EzCater. The AI should know what kind of events you cater to and how to start a catering inquiry.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">What is the minimum order size or headcount for catering?</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">How much advance notice is required for catering orders?</div>
+      <div class="q-why">This prevents the AI from implying same-day catering is possible.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Is there a dedicated catering menu (different from the regular menu)?</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Who should catering inquiries be directed to — a specific person or email?</div>
+      <div class="q-why">The AI should route large catering requests to the right person rather than giving incomplete info.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you offer delivery for catering, or pickup only?</div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: RESERVATIONS & DINE-IN -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Dine-In & Reservations</div>
+      <span class="section-tag recommended">Recommended</span>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you have dine-in seating? If yes, how many covers?</div>
+      <div class="q-why">Not obvious from the website — the AI needs to know whether to encourage dine-in or steer toward pickup/delivery.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you take reservations? If so, how — phone, OpenTable, Resy, or walk-in only?</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Can groups of 6+ be accommodated? Is there a group booking process?</div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: HUMAN HANDOFF -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Human Handoff Rules</div>
+      <span class="section-tag required">Required</span>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Who manages your Instagram DMs day-to-day? What is their name?</div>
+      <div class="q-why">The AI needs a name to reference when handing off ("Let me have [Name] follow up with you").</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Which types of messages should always be escalated to a human?</div>
+      <div class="q-why">The AI should never make judgment calls on sensitive topics — it needs a clear list.</div>
+      <div class="q-options"><div class="q-opt">Complaints / bad experience</div><div class="q-opt">Catering orders over a certain size</div><div class="q-opt">Custom / special requests</div><div class="q-opt">Allergen concerns</div><div class="q-opt">Press / media inquiries</div><div class="q-opt">Partnership requests</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">How quickly can your team respond to escalated conversations?</div>
+      <div class="q-why">The AI's handoff message should set a realistic expectation ("we'll get back to you within a few hours").</div>
+      <div class="q-options"><div class="q-opt">Within 1 hour (business hours)</div><div class="q-opt">Same day</div><div class="q-opt">Within 24 hours</div></div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">When a customer complains or seems frustrated, what do you want the AI to say before handing off?</div>
+      <div class="q-why">Having a specific script for this prevents the AI from making the situation worse.</div>
+      <div class="q-note">e.g. "I'm sorry to hear that — we want to make this right. [Name] will follow up with you shortly."</div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: SOCIAL MEDIA & COLLAB -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">Collaborations, Press & Influencers</div>
+      <span class="section-tag recommended">Recommended</span>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you work with food bloggers or content creators? Are you open to gifted visits?</div>
+      <div class="q-why">These DMs are common for restaurants with Instagram presence. The AI needs a policy — accept, decline, or redirect.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">At what follower count should a creator be to get a serious response from you?</div>
+      <div class="q-why">Allows the AI to auto-filter small accounts vs. escalate real opportunities.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">How should the AI respond to media or press inquiries?</div>
+      <div class="q-why">Press contacts should go to the right person, not be handled by an AI.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: PROMOTIONS & EVENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <div class="section-title">Promotions, Specials & Events</div>
+      <span class="section-tag recommended">Recommended</span>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you run any recurring promotions (happy hour, lunch deal, loyalty program)?</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you participate in NYC Restaurant Week or similar promotions?</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you post specials on Instagram Stories or Feed? Should the AI mention these when relevant?</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Are there any upcoming events, pop-ups, or special hours (holidays, closures)?</div>
+      <div class="q-why">The AI will reference upcoming events in conversations — this data is managed in the dashboard's Events section.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: POLICIES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <div class="section-title">Policies & Common Edge Cases</div>
+      <span class="section-tag recommended">Recommended</span>
+    </div>
+
+    <div class="q">
+      <div class="q-text">What is your refund or replacement policy if a customer has an issue with their order?</div>
+      <div class="q-why">The AI will be asked about this. It needs a clear, consistent answer — and should know when to escalate vs. answer directly.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you accept walk-in orders only or advance orders?</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Is there parking or public transit info you want the AI to share when asked for directions?</div>
+      <div class="q-why">A common question for restaurant chatbots, especially for first-time visitors.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-text">Do you offer gift cards? If so, how can customers buy them?</div>
+    </div>
+  </div>
+
+  <!-- SECTION 10: KNOWLEDGE BASE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <div class="section-title">Knowledge Base — Documents to Provide</div>
+      <span class="section-tag required">Required</span>
+    </div>
+
+    <div class="callout tip"><strong>Request these documents from the client as plain text or Google Docs.</strong> They will be uploaded into the AI's knowledge base and are the primary source of truth for its answers.</div>
+
+    <table class="known">
+      <tr><th>Document</th><th>Format</th><th>Priority</th></tr>
+      <tr><td>Full menu with prices and descriptions</td><td class="val">Text, PDF, or Google Doc</td><td><span class="tbc">Required</span></td></tr>
+      <tr><td>Dietary/allergen info per item</td><td class="val">List or table</td><td><span class="tbc">Required</span></td></tr>
+      <tr><td>Ordering & pickup instructions</td><td class="val">Step-by-step text</td><td><span class="tbc">Required</span></td></tr>
+      <tr><td>Catering menu & process</td><td class="val">Text or PDF</td><td><span class="confirmed">Recommended</span></td></tr>
+      <tr><td>FAQ (top 10–15 customer questions)</td><td class="val">Q&A format text</td><td><span class="confirmed">Recommended</span></td></tr>
+      <tr><td>Refund / complaint policy</td><td class="val">Short paragraph</td><td><span class="confirmed">Recommended</span></td></tr>
+      <tr><td>Nearest subway / parking info</td><td class="val">Short paragraph</td><td class="val">Optional</td></tr>
+      <tr><td>Brand story / about the restaurant</td><td class="val">Short bio</td><td class="val">Optional</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    <span>7 Elephants Thai — Client Discovery Questionnaire</span>
+    <span>Confidential — Do not share publicly</span>
+  </div>
+
+</div>
+</body>
+</html>

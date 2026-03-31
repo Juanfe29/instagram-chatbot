@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1a1a; background: #fff; font-size: 13px; line-height: 1.6; }
+  .page { padding: 52px 60px; }
+  .header { border-bottom: 3px solid #2d6a4f; padding-bottom: 20px; margin-bottom: 36px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: #1a1a1a; letter-spacing: -0.5px; }
+  .header .sub { font-size: 13px; color: #888; margin-top: 4px; }
+  .header .project { font-size: 12px; color: #2d6a4f; font-weight: 600; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .intro { background: #fafafa; border-left: 4px solid #2d6a4f; padding: 14px 18px; border-radius: 0 6px 6px 0; margin-bottom: 32px; font-size: 12.5px; color: #444; }
+  .section { margin-bottom: 34px; }
+  .section-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 8px; }
+  .section-title .num { background: #2d6a4f; color: #fff; font-size: 11px; font-weight: 700; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step { display: flex; gap: 12px; margin-bottom: 12px; }
+  .step-num { background: #e8f5e9; color: #2d6a4f; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-body { flex: 1; }
+  .step-title { font-weight: 600; font-size: 12.5px; color: #1a1a1a; }
+  .step-desc { font-size: 12px; color: #555; margin-top: 2px; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding: 5px 0 5px 22px; position: relative; font-size: 12.5px; border-bottom: 1px solid #f5f5f5; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before { content: '☐'; position: absolute; left: 0; color: #2d6a4f; font-size: 13px; }
+  .note { background: #e8f5e9; border: 1px solid #b2dfdb; border-radius: 6px; padding: 10px 14px; font-size: 12px; color: #1b5e20; margin-top: 8px; }
+  .warn { background: #fff3e0; border: 1px solid #ffe0b2; border-radius: 6px; padding: 10px 14px; font-size: 12px; color: #e65100; margin-top: 8px; }
+  .cred-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  .cred-table th { background: #f5f5f5; font-weight: 600; padding: 8px 10px; text-align: left; border: 1px solid #e0e0e0; }
+  .cred-table td { padding: 7px 10px; border: 1px solid #e0e0e0; vertical-align: top; }
+  .cred-table tr:nth-child(even) td { background: #fafafa; }
+  .tag { display: inline-block; background: #e8f5e9; color: #2d6a4f; border-radius: 3px; padding: 1px 7px; font-size: 11px; font-weight: 600; margin-right: 4px; }
+  .tag.warn { background: #fff3e0; color: #e65100; border: none; }
+  .tag.info { background: #e3f2fd; color: #1565c0; border: none; }
+  .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #eee; font-size: 11px; color: #aaa; display: flex; justify-content: space-between; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+  .card { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px 16px; }
+  .card h4 { font-size: 12.5px; font-weight: 700; margin-bottom: 8px; color: #2d6a4f; }
+  .card p, .card li { font-size: 12px; color: #555; }
+  .card ul { padding-left: 16px; }
+  .card ul li { margin-bottom: 3px; }
+  h3 { font-size: 13px; font-weight: 700; margin: 14px 0 6px; color: #333; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="project">LoveCookies Instagram Chatbot</div>
+    <h1>Project Delivery Guide</h1>
+    <div class="sub">Setup checklist, dashboard walkthrough, and handoff instructions</div>
+  </div>
+
+  <div class="intro">
+    This guide covers everything needed to go from a freshly deployed instance to a fully operational chatbot. Follow the Pre-Launch Checklist before handing over credentials to the client.
+  </div>
+
+  <!-- SECTION 1: CREDENTIALS -->
+  <div class="section">
+    <div class="section-title"><div class="num">1</div> Credentials & Access to Deliver</div>
+
+    <table class="cred-table">
+      <tr>
+        <th>Item</th>
+        <th>What to deliver</th>
+        <th>Notes</th>
+      </tr>
+      <tr>
+        <td>Dashboard URL</td>
+        <td>Your Vercel deployment URL (e.g. <code>lovecookies.vercel.app</code>)</td>
+        <td>Bookmark-ready, works on mobile browser</td>
+      </tr>
+      <tr>
+        <td>Dashboard password</td>
+        <td>The value of <code>AUTH_PASSWORD</code> env var</td>
+        <td>Advise client to change it after first login</td>
+      </tr>
+      <tr>
+        <td>ManyChat webhook URL</td>
+        <td><code>https://&lt;your-domain&gt;/api/webhooks/manychat/inbound</code></td>
+        <td>Must be set in ManyChat → Automation → Webhooks</td>
+      </tr>
+      <tr>
+        <td>Support contact</td>
+        <td>Your email or preferred contact method</td>
+        <td>For bugs or questions post-launch</td>
+      </tr>
+    </table>
+
+    <div class="warn" style="margin-top: 12px;">Never deliver credentials over Instagram DM or public channels. Use a password manager share link (1Password, Bitwarden) or a secure note.</div>
+  </div>
+
+  <!-- SECTION 2: PRE-LAUNCH CHECKLIST -->
+  <div class="section">
+    <div class="section-title"><div class="num">2</div> Pre-Launch Checklist</div>
+
+    <h3>Infrastructure</h3>
+    <ul class="checklist">
+      <li>Vercel project created and linked to GitHub repo</li>
+      <li>Neon Postgres database created and <code>POSTGRES_URL</code> set in Vercel env vars</li>
+      <li>Database schema applied (run <code>lib/schema.sql</code> against the DB once)</li>
+      <li><code>GEMINI_API_KEY</code> added to Vercel env vars</li>
+      <li><code>MANYCHAT_API_KEY</code> added to Vercel env vars</li>
+      <li><code>AUTH_PASSWORD</code> set to a strong password</li>
+      <li>Production deployment successful — no build errors</li>
+    </ul>
+
+    <h3>ManyChat Setup</h3>
+    <ul class="checklist">
+      <li>Client's Instagram Business account connected to ManyChat</li>
+      <li>Webhook flow created in ManyChat that sends all incoming DMs to <code>/api/webhooks/manychat/inbound</code></li>
+      <li>Webhook payload verified: <code>user_id</code>, <code>text</code>, <code>username</code>, <code>follower_count</code>, <code>session_id</code></li>
+      <li>Test DM sent and reply received correctly in Instagram</li>
+    </ul>
+
+    <h3>Content Setup</h3>
+    <ul class="checklist">
+      <li>Knowledge base uploaded (menu, FAQ, ordering process) via Settings → Knowledge Base</li>
+      <li>System prompt reviewed and confirmed with client</li>
+      <li>Tone set to correct value (casual / friendly / professional)</li>
+      <li>At least one upcoming event added (if applicable)</li>
+      <li>Collaboration follower threshold confirmed (default: 3,700)</li>
+    </ul>
+
+    <h3>End-to-End Tests</h3>
+    <ul class="checklist">
+      <li>Test: send DM asking about menu → AI replies correctly</li>
+      <li>Test: send DM mentioning collaboration (from account with &lt;3,700 followers) → AI declines politely</li>
+      <li>Test: send DM from account with &gt;3,700 followers mentioning collab → conversation flagged as Needs Attention</li>
+      <li>Test: click "Take Over" in dashboard → AI stops responding</li>
+      <li>Test: send manual reply from dashboard → message appears in DM thread</li>
+      <li>Test: click "Reactivate AI" → AI resumes responding</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 3: DASHBOARD WALKTHROUGH -->
+  <div class="section">
+    <div class="section-title"><div class="num">3</div> Dashboard Walkthrough (for Client)</div>
+
+    <div class="two-col">
+      <div class="card">
+        <h4>Inbox</h4>
+        <ul>
+          <li>Shows all Instagram DM conversations</li>
+          <li>Filter: All / Needs Attention / AI Active</li>
+          <li>Click any conversation to open the chat</li>
+          <li>Refreshes automatically every 5 seconds</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Attention Tab</h4>
+        <ul>
+          <li>Shows only conversations flagged for human review</li>
+          <li>Flags set when: collab threshold hit, or AI detects it needs Katlyn</li>
+          <li>Check this tab daily for pending replies</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Events</h4>
+        <ul>
+          <li>Add upcoming pop-ups, markets, or drops</li>
+          <li>The AI automatically mentions upcoming events in relevant conversations</li>
+          <li>Keep events updated — outdated events confuse customers</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Settings</h4>
+        <ul>
+          <li>Edit the AI's system prompt (personality, rules)</li>
+          <li>Change tone: casual / friendly / professional</li>
+          <li>Upload or replace the knowledge base (FAQ, menu)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: COMMON SCENARIOS -->
+  <div class="section">
+    <div class="section-title"><div class="num">4</div> How to Handle Common Scenarios</div>
+
+    <div class="step">
+      <div class="step-num">A</div>
+      <div class="step-body">
+        <div class="step-title">Replying manually to a customer</div>
+        <div class="step-desc">Open the conversation → click <strong>Take Over</strong> (AI stops responding) → type your reply in the input box → send. When done, click <strong>Reactivate AI</strong> to hand it back to the bot.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">B</div>
+      <div class="step-body">
+        <div class="step-title">A conversation is flagged "Needs Attention" incorrectly</div>
+        <div class="step-desc">Open the conversation → click <strong>Reactivate AI</strong>. This clears the flag and the AI resumes. No further action needed.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">C</div>
+      <div class="step-body">
+        <div class="step-title">Updating menu or pricing</div>
+        <div class="step-desc">Go to <strong>Settings → Knowledge Base</strong> → paste the updated content → choose <strong>Replace All</strong> to clear the old data first, then upload the new version. Wait a few seconds for the embeddings to process.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">D</div>
+      <div class="step-body">
+        <div class="step-title">Adding a pop-up or market event</div>
+        <div class="step-desc">Go to <strong>Events</strong> → fill in title, date, location, and description → save. The AI will reference it automatically in conversations from that point on.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">E</div>
+      <div class="step-body">
+        <div class="step-title">Changing the AI's tone or instructions</div>
+        <div class="step-desc">Go to <strong>Settings</strong> → edit the system prompt directly, or change the tone dropdown. Changes take effect on the next incoming message — no redeployment needed.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">F</div>
+      <div class="step-body">
+        <div class="step-title">AI is giving wrong answers</div>
+        <div class="step-desc">First, update the knowledge base with the correct information (scenario C above). If the issue persists, adjust the system prompt in Settings to add an explicit rule. Contact your developer if the problem is structural.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: MAINTENANCE -->
+  <div class="section">
+    <div class="section-title"><div class="num">5</div> Ongoing Maintenance</div>
+
+    <table class="cred-table">
+      <tr>
+        <th>Frequency</th>
+        <th>Task</th>
+      </tr>
+      <tr>
+        <td><span class="tag">Daily</span></td>
+        <td>Check Attention tab and reply to flagged conversations</td>
+      </tr>
+      <tr>
+        <td><span class="tag">Weekly</span></td>
+        <td>Review a sample of AI replies in Inbox to catch quality issues</td>
+      </tr>
+      <tr>
+        <td><span class="tag">As needed</span></td>
+        <td>Update knowledge base when menu or pricing changes</td>
+      </tr>
+      <tr>
+        <td><span class="tag">As needed</span></td>
+        <td>Add/remove events in the Events tab</td>
+      </tr>
+      <tr>
+        <td><span class="tag info">Monthly</span></td>
+        <td>Review and refine the system prompt based on recurring AI mistakes</td>
+      </tr>
+      <tr>
+        <td><span class="tag warn">Immediate</span></td>
+        <td>If AI sends an incorrect or harmful reply — click Take Over on that conversation and contact your developer</td>
+      </tr>
+    </table>
+
+    <div class="note" style="margin-top:12px;">The AI does not learn on its own. If it keeps making the same mistake, the fix is always either updating the knowledge base or editing the system prompt in Settings.</div>
+  </div>
+
+  <!-- SECTION 6: WHAT'S NOT INCLUDED -->
+  <div class="section">
+    <div class="section-title"><div class="num">6</div> Scope Boundaries (What's Not Included)</div>
+
+    <ul class="checklist">
+      <li style="padding-left: 0;">Multi-user login — the dashboard uses a single shared password</li>
+      <li style="padding-left: 0;">Order management — the bot answers questions but does not process payments or confirmations</li>
+      <li style="padding-left: 0;">Instagram Stories or comment automation — only DMs are handled</li>
+      <li style="padding-left: 0;">Analytics or reporting — no built-in stats dashboard</li>
+      <li style="padding-left: 0;">SMS or WhatsApp — Instagram DMs only via ManyChat</li>
+      <li style="padding-left: 0;">Automatic knowledge base sync — menu updates must be uploaded manually</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <span>LoveCookies Instagram Chatbot — Delivery Guide</span>
+    <span>Confidential</span>
+  </div>
+
+</div>
+</body>
+</html>

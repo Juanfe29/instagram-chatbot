@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1a1a; background: #fff; font-size: 13px; line-height: 1.65; }
+  .page { padding: 48px 60px; }
+
+  .header { border-bottom: 3px solid #0073e6; padding-bottom: 20px; margin-bottom: 32px; }
+  .header .project { font-size: 11px; color: #0073e6; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .header h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; }
+  .header .sub { font-size: 12.5px; color: #777; margin-top: 5px; }
+
+  .prereq { background: #f0f7ff; border: 1px solid #b3d4f5; border-radius: 7px; padding: 14px 18px; margin-bottom: 28px; font-size: 12.5px; }
+  .prereq h3 { font-size: 12.5px; font-weight: 700; color: #0073e6; margin-bottom: 8px; }
+  .prereq ul { padding-left: 18px; }
+  .prereq li { margin-bottom: 4px; color: #333; }
+
+  .webhook-box { background: #1e1e2e; border-radius: 8px; padding: 14px 18px; margin-bottom: 28px; }
+  .webhook-box .label { font-size: 11px; font-weight: 700; color: #7c85a6; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+  .webhook-box code { font-family: 'Courier New', monospace; font-size: 13px; color: #a8d8ff; }
+
+  .section { margin-bottom: 30px; page-break-inside: avoid; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 7px; border-bottom: 2px solid #0073e6; }
+  .section-num { background: #0073e6; color: #fff; font-size: 11px; font-weight: 700; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .section-title { font-size: 15px; font-weight: 700; }
+
+  .subsection { margin-bottom: 18px; }
+  .subsection-title { font-size: 13px; font-weight: 700; color: #0073e6; margin-bottom: 8px; border-left: 3px solid #0073e6; padding-left: 9px; }
+
+  ol { padding-left: 20px; margin-bottom: 10px; }
+  ol li { margin-bottom: 6px; font-size: 12.5px; }
+  strong { font-weight: 700; }
+
+  .code-block { background: #1e1e2e; border-radius: 6px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 12px; color: #a8d8ff; white-space: pre; overflow-x: auto; }
+  .code-block .key { color: #f8c555; }
+  .code-block .val { color: #95e6cb; }
+  .code-block .str { color: #a8d8ff; }
+  .code-block .comment { color: #6272a4; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+  th { background: #f0f7ff; padding: 8px 11px; font-weight: 700; text-align: left; border: 1px solid #d0e4f7; color: #1a1a1a; }
+  td { padding: 7px 11px; border: 1px solid #e0eaf5; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafcff; }
+  td code { background: #eef3f8; border-radius: 3px; padding: 1px 5px; font-family: 'Courier New', monospace; font-size: 11.5px; color: #c0392b; }
+  th code { background: #dbeaf8; border-radius: 3px; padding: 1px 5px; font-family: 'Courier New', monospace; font-size: 11.5px; color: #c0392b; }
+
+  .note { background: #fff8e1; border: 1px solid #ffe082; border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 12px; color: #5d4037; }
+  .note::before { content: "⚠ Nota: "; font-weight: 700; }
+
+  .tip { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 12px; color: #1b5e20; }
+
+  .flow-diagram { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 16px 20px; margin: 12px 0; font-family: 'Courier New', monospace; font-size: 12.5px; line-height: 2; text-align: center; color: #333; }
+  .flow-diagram .box { display: inline-block; background: #0073e6; color: #fff; border-radius: 5px; padding: 4px 14px; margin: 2px; font-size: 12px; }
+  .flow-arrow { color: #0073e6; font-size: 16px; display: block; line-height: 1.4; }
+
+  .error-block { margin-bottom: 10px; }
+  .error-title { font-weight: 700; font-size: 12.5px; margin-bottom: 2px; }
+  .error-title::before { content: "▶ "; color: #c0392b; }
+  .error-desc { font-size: 12px; color: #555; padding-left: 14px; }
+
+  .summary-table td:first-child { font-weight: 600; width: 38%; }
+  .summary-table td:last-child { font-family: 'Courier New', monospace; font-size: 11.5px; color: #0073e6; word-break: break-all; }
+
+  .footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #eee; font-size: 11px; color: #bbb; display: flex; justify-content: space-between; }
+
+  .optional-section { background: #fafafa; border: 1px solid #e8e8e8; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px; }
+  .optional-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #333; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="project">LoveCookies Instagram Chatbot</div>
+    <h1>Guía de Configuración: ManyChat</h1>
+    <div class="sub">Conecta ManyChat con el AI Chatbot para responder DMs automáticamente</div>
+  </div>
+
+  <!-- REQUISITOS -->
+  <div class="prereq">
+    <h3>Requisitos Previos</h3>
+    <ul>
+      <li>Cuenta de ManyChat conectada a tu cuenta de Instagram (<strong>@lovecookies.nyc</strong>)</li>
+      <li><strong>Plan Pro de ManyChat</strong> — requerido para usar External Requests</li>
+      <li>El chatbot ya desplegado en Vercel (URL de producción lista)</li>
+    </ul>
+  </div>
+
+  <!-- WEBHOOK URL -->
+  <div class="webhook-box">
+    <div class="label">URL del Webhook</div>
+    <code>https://instagram-chatbot.vercel.app/api/webhooks/manychat/inbound</code>
+  </div>
+
+  <!-- PARTE 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Crear el Custom Field</div>
+    </div>
+    <p style="font-size:12.5px; color:#555; margin-bottom:12px;">El Custom Field es la variable donde ManyChat guardará la respuesta del AI antes de enviársela al usuario.</p>
+    <ol>
+      <li>En el panel izquierdo de ManyChat, haz clic en <strong>Settings</strong> (ícono de engranaje ⚙️)</li>
+      <li>En el menú lateral, selecciona <strong>"Custom Fields"</strong></li>
+      <li>Haz clic en <strong>"+ New Custom Field"</strong></li>
+      <li>Rellena los campos:
+        <br><strong>Name:</strong> <code>ai_response</code>
+        <br><strong>Type:</strong> <code>Text</code>
+      </li>
+      <li>Haz clic en <strong>"Create"</strong></li>
+    </ol>
+    <div class="tip">Esto crea la variable <code>{{ai_response}}</code> que usaremos en el paso 2.5 para enviar la respuesta del AI al usuario.</div>
+  </div>
+
+  <!-- PARTE 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Crear el Flow</div>
+    </div>
+
+    <!-- 2.1 -->
+    <div class="subsection">
+      <div class="subsection-title">2.1 — Nuevo Flow</div>
+      <ol>
+        <li>En el panel izquierdo, haz clic en <strong>"Automation"</strong></li>
+        <li>Haz clic en <strong>"+ New Flow"</strong> (botón azul, arriba a la derecha)</li>
+        <li>Nombre: <strong>"AI Chatbot"</strong></li>
+        <li>Selecciona <strong>"Start from Scratch"</strong></li>
+      </ol>
+    </div>
+
+    <!-- 2.2 -->
+    <div class="subsection">
+      <div class="subsection-title">2.2 — Configurar el Trigger</div>
+      <p style="font-size:12px; color:#555; margin-bottom:8px;">El trigger define cuándo se activa el flow.</p>
+      <ol>
+        <li>En el flow vacío, haz clic en <strong>"Add Trigger"</strong></li>
+        <li>Selecciona <strong>"Instagram"</strong> como canal</li>
+        <li>Elige: <strong>"A person sends a message to your Instagram account"</strong></li>
+        <li>En la configuración del trigger, marca <strong>"All Messages"</strong> para que cualquier DM active el chatbot</li>
+        <li>Haz clic en <strong>"Apply"</strong></li>
+      </ol>
+    </div>
+
+    <!-- 2.3 -->
+    <div class="subsection">
+      <div class="subsection-title">2.3 — Agregar el bloque External Request</div>
+      <p style="font-size:12px; color:#555; margin-bottom:8px;">Este bloque envía el mensaje del usuario a tu servidor AI y recibe la respuesta.</p>
+      <ol>
+        <li>Debajo del trigger, haz clic en <strong>"+"</strong> para agregar una acción</li>
+        <li>Busca y selecciona <strong>"External Request"</strong> (en la sección "Actions" o "Advanced")</li>
+        <li>Configura los campos:</li>
+      </ol>
+
+      <table style="margin-top:10px;">
+        <tr><th>Campo</th><th>Valor</th></tr>
+        <tr><td><strong>Request Type</strong></td><td><code>POST</code></td></tr>
+        <tr><td><strong>URL</strong></td><td><code>https://instagram-chatbot.vercel.app/api/webhooks/manychat/inbound</code></td></tr>
+        <tr><td><strong>Header Key</strong></td><td><code>Content-Type</code></td></tr>
+        <tr><td><strong>Header Value</strong></td><td><code>application/json</code></td></tr>
+      </table>
+
+      <p style="font-size:12.5px; margin: 12px 0 6px; font-weight:700;">Body (formato JSON):</p>
+      <div class="code-block">{
+  <span class="key">"user_id"</span>: <span class="str">"{{user_id}}"</span>,
+  <span class="key">"text"</span>: <span class="str">"{{last_input_text}}"</span>,
+  <span class="key">"username"</span>: <span class="str">"{{username}}"</span>,
+  <span class="key">"follower_count"</span>: {{ig_follower_count}}  <span class="comment">// sin comillas — es número</span>
+}</div>
+
+      <p style="font-size:12.5px; margin: 10px 0 6px; font-weight:700;">Cómo insertar las variables en ManyChat:</p>
+      <table>
+        <tr><th>Variable en el JSON</th><th>Dónde encontrarla en ManyChat</th></tr>
+        <tr><td><code>{{user_id}}</code></td><td>System Fields → <strong>User ID</strong></td></tr>
+        <tr><td><code>{{last_input_text}}</code></td><td>System Fields → <strong>Last Input Text</strong></td></tr>
+        <tr><td><code>{{username}}</code></td><td>System Fields → <strong>Username</strong></td></tr>
+        <tr><td><code>{{ig_follower_count}}</code></td><td>Instagram Fields → <strong>Follower Count</strong></td></tr>
+      </table>
+      <div class="note">Si <code>ig_follower_count</code> no aparece, busca "Followers Count" o "Instagram Follower Count" — el nombre varía según la versión de ManyChat.</div>
+    </div>
+
+    <!-- 2.4 -->
+    <div class="subsection">
+      <div class="subsection-title">2.4 — Mapear la respuesta (Response Mapping)</div>
+      <ol>
+        <li>En el mismo bloque External Request, busca la sección <strong>"Response Mapping"</strong></li>
+        <li>Haz clic en <strong>"+ Add"</strong></li>
+        <li>Configura:
+          <br><strong>JSONPath:</strong> <code>$.response</code>
+          <br><strong>Custom Field:</strong> selecciona <code>ai_response</code>
+        </li>
+        <li>Guarda los cambios</li>
+      </ol>
+      <div class="tip">Esto toma el campo <code>response</code> de la respuesta JSON del webhook y lo guarda en la variable <code>{{ai_response}}</code>.</div>
+    </div>
+
+    <!-- 2.5 -->
+    <div class="subsection">
+      <div class="subsection-title">2.5 — Enviar la respuesta al usuario</div>
+      <ol>
+        <li>Debajo del bloque External Request, haz clic en <strong>"+"</strong></li>
+        <li>Selecciona <strong>"Send Message"</strong></li>
+        <li>En el mensaje, inserta la variable <code>{{ai_response}}</code></li>
+        <li>El contenido del mensaje debe quedar únicamente como: <code>{{ai_response}}</code></li>
+      </ol>
+      <div class="note">No agregues texto adicional al mensaje. El AI ya genera la respuesta completa con el tono correcto.</div>
+    </div>
+
+    <!-- 2.6 -->
+    <div class="subsection">
+      <div class="subsection-title">2.6 — Estructura final del Flow y Publicar</div>
+      <div class="flow-diagram">
+        <span class="box">Trigger: Person sends IG message</span>
+        <span class="flow-arrow">↓</span>
+        <span class="box">External Request: POST al webhook</span>
+        <span class="flow-arrow">↓</span>
+        <span class="box">Send Message: {{ai_response}}</span>
+      </div>
+      <ol style="margin-top:10px;">
+        <li>Verifica que el flow tenga exactamente estos tres bloques en orden</li>
+        <li>Haz clic en <strong>"Publish"</strong> (botón arriba a la derecha)</li>
+        <li>El flow ya está activo — todos los DMs entrantes pasarán por el AI</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- PARTE 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Probar la Conexión</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Prueba desde Instagram</div>
+      <ol>
+        <li>Desde <strong>otra cuenta de Instagram</strong> (NO la de @lovecookies.nyc), envía un DM</li>
+        <li>Escribe algo como: <em>"Hi! What cookies do you have?"</em></li>
+        <li>Deberías recibir una respuesta automática del AI en pocos segundos</li>
+      </ol>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Verificar en el Dashboard</div>
+      <ol>
+        <li>Ve a <code>https://instagram-chatbot.vercel.app</code></li>
+        <li>Inicia sesión con la contraseña configurada</li>
+        <li>Deberías ver la conversación con el mensaje del usuario y la respuesta del AI</li>
+      </ol>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Si no funciona — Diagnóstico</div>
+      <div class="error-block">
+        <div class="error-title">No llega respuesta al DM</div>
+        <div class="error-desc">Revisa los logs en Vercel: vercel.com → tu proyecto → <strong>Logs</strong>. Confirma que el webhook recibió la petición.</div>
+      </div>
+      <div class="error-block">
+        <div class="error-title">Error en el bloque External Request</div>
+        <div class="error-desc">En ManyChat: Automation → "AI Chatbot" → haz clic en el bloque External Request → sección <strong>"Test"</strong> para ver el error exacto.</div>
+      </div>
+      <div class="error-block">
+        <div class="error-title">ManyChat responde "401 Unauthorized"</div>
+        <div class="error-desc">Verifica que <code>MANYCHAT_API_KEY</code> esté correctamente configurado en las variables de entorno de Vercel.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTE 4 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Configuración Opcional</div>
+    </div>
+
+    <div class="optional-section">
+      <div class="optional-title">Agregar delay antes de responder (más natural)</div>
+      <ol>
+        <li>Entre el bloque External Request y Send Message, agrega una acción <strong>"Smart Delay"</strong></li>
+        <li>Configura <strong>1–2 segundos</strong> de delay</li>
+      </ol>
+    </div>
+
+    <div class="optional-section">
+      <div class="optional-title">Mensaje de fallback (si el AI falla)</div>
+      <ol>
+        <li>En el bloque External Request, busca la opción <strong>"If request fails"</strong> o <strong>"Error handling"</strong></li>
+        <li>Agrega un bloque Send Message con el texto:</li>
+      </ol>
+      <div class="code-block">"Hey! We're having a small issue right now. DM us again in a bit or check our bio for order info!"</div>
+    </div>
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">✓</div>
+      <div class="section-title">Resumen de Configuración</div>
+    </div>
+    <table class="summary-table">
+      <tr><th>Componente</th><th>Valor</th></tr>
+      <tr><td>Webhook URL</td><td>https://instagram-chatbot.vercel.app/api/webhooks/manychat/inbound</td></tr>
+      <tr><td>Método HTTP</td><td>POST</td></tr>
+      <tr><td>Content-Type</td><td>application/json</td></tr>
+      <tr><td>Custom Field</td><td>ai_response (tipo Text)</td></tr>
+      <tr><td>Response JSONPath</td><td>$.response</td></tr>
+      <tr><td>Dashboard</td><td>https://instagram-chatbot.vercel.app</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    <span>LoveCookies Instagram Chatbot — Guía de Configuración ManyChat</span>
+    <span>Confidencial</span>
+  </div>
+
+</div>
+</body>
+</html>

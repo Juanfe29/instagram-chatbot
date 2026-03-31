@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1a1a; background: #fff; font-size: 12.5px; line-height: 1.7; }
+  .page { padding: 50px 62px; }
+
+  /* ── HEADER ── */
+  .header { margin-bottom: 30px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #111; padding-bottom: 18px; margin-bottom: 6px; }
+  .header-label { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .header-title { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
+  .header-title span { color: #4f46e5; }
+  .header-sub { font-size: 12px; color: #777; margin-top: 5px; font-weight: 400; }
+  .header-meta { text-align: right; font-size: 11px; color: #888; line-height: 2; }
+  .header-meta strong { display: block; font-size: 13px; color: #111; font-weight: 700; margin-bottom: 2px; }
+  .time-badge { display: inline-block; background: #f0fdf4; border: 1px solid #86efac; border-radius: 20px; padding: 3px 12px; font-size: 11px; font-weight: 600; color: #16a34a; margin-top: 10px; }
+
+  /* ── ACCOUNTS TABLE ── */
+  .accounts { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .accounts th { background: #111; color: #fff; padding: 9px 13px; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; text-align: left; }
+  .accounts td { padding: 9px 13px; border-bottom: 1px solid #eee; font-size: 12px; vertical-align: middle; }
+  .accounts tr:nth-child(even) td { background: #fafafa; }
+  .pill { display: inline-block; border-radius: 20px; padding: 2px 10px; font-size: 10.5px; font-weight: 700; }
+  .pill-free { background: #f0fdf4; color: #16a34a; border: 1px solid #86efac; }
+  .pill-paid { background: #fef3c7; color: #d97706; border: 1px solid #fcd34d; }
+  .accounts td code { background: #f3f4f6; border-radius: 3px; padding: 1px 6px; font-family: 'Courier New', monospace; font-size: 11px; color: #4f46e5; }
+
+  /* ── PHASE HEADER ── */
+  .phase { margin-bottom: 32px; page-break-inside: avoid; }
+  .phase-header { display: flex; align-items: center; gap: 14px; background: #111; color: #fff; padding: 12px 18px; border-radius: 8px 8px 0 0; }
+  .phase-num { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #aaa; min-width: 60px; }
+  .phase-title { font-size: 14px; font-weight: 700; flex: 1; }
+  .phase-duration { font-size: 11px; color: #888; }
+  .phase-body { border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px; padding: 18px 20px; }
+
+  /* ── STEP ── */
+  .step { margin-bottom: 18px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-title { font-size: 12.5px; font-weight: 700; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .step-num { background: #4f46e5; color: #fff; font-size: 10px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-num.gray { background: #6b7280; }
+  ol.steps { padding-left: 0; list-style: none; }
+  ol.steps li { font-size: 12px; color: #333; margin-bottom: 5px; padding-left: 18px; position: relative; }
+  ol.steps li::before { content: "→"; position: absolute; left: 0; color: #4f46e5; font-size: 11px; top: 1px; }
+  ol.steps li strong { color: #111; font-weight: 700; }
+  ol.steps li code { background: #f3f4f6; border-radius: 3px; padding: 1px 5px; font-family: 'Courier New', monospace; font-size: 11px; color: #4f46e5; }
+
+  /* ── CODE BLOCK ── */
+  .code { background: #0f172a; border-radius: 6px; padding: 14px 18px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 11.5px; color: #e2e8f0; line-height: 1.7; white-space: pre; overflow-x: auto; }
+  .code .kw { color: #818cf8; }
+  .code .str { color: #86efac; }
+  .code .key { color: #fbbf24; }
+  .code .val { color: #67e8f9; }
+  .code .cmt { color: #64748b; }
+  .code .url { color: #f472b6; }
+
+  /* ── TABLE ── */
+  table.data { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+  table.data th { background: #f8f9fa; padding: 8px 11px; font-weight: 700; text-align: left; border: 1px solid #e5e7eb; color: #111; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  table.data td { padding: 8px 11px; border: 1px solid #e5e7eb; vertical-align: top; color: #333; }
+  table.data td code { background: #f3f4f6; border-radius: 3px; padding: 1px 5px; font-family: 'Courier New', monospace; font-size: 11px; color: #4f46e5; }
+  table.data td.mono { font-family: 'Courier New', monospace; font-size: 11px; color: #4f46e5; }
+  table.data tr:nth-child(even) td { background: #fafafa; }
+
+  /* ── ENV TABLE ── */
+  table.env { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  table.env td { padding: 9px 12px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  table.env td:first-child { font-family: 'Courier New', monospace; font-size: 11.5px; font-weight: 700; color: #4f46e5; width: 36%; white-space: nowrap; background: #f3f4f6; border-right: 2px solid #e5e7eb; }
+  table.env td:last-child { font-size: 12px; color: #333; }
+  table.env tr:last-child td { border-bottom: none; }
+  .env-wrap { border: 1px solid #e5e7eb; border-radius: 6px; overflow: hidden; margin: 10px 0; }
+
+  /* ── CALLOUT ── */
+  .warn { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 10px 0; font-size: 12px; color: #78350f; }
+  .warn strong { color: #b45309; }
+  .info { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6; border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 10px 0; font-size: 12px; color: #1e3a5f; }
+  .success { background: #f0fdf4; border: 1px solid #86efac; border-left: 4px solid #22c55e; border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 10px 0; font-size: 12px; color: #14532d; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow { display: flex; align-items: center; gap: 0; margin: 14px 0; flex-wrap: wrap; }
+  .flow-box { background: #4f46e5; color: #fff; border-radius: 6px; padding: 7px 14px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .flow-box.gray { background: #6b7280; }
+  .flow-box.green { background: #16a34a; }
+  .flow-arrow { color: #9ca3af; font-size: 18px; padding: 0 8px; }
+
+  /* ── CHECKLIST ── */
+  .checklist { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 18px 20px; margin-top: 28px; }
+  .checklist-title { font-size: 13px; font-weight: 800; color: #111; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .cl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .cl-item { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: #333; }
+  .cl-box { width: 15px; height: 15px; border: 2px solid #4f46e5; border-radius: 3px; flex-shrink: 0; margin-top: 1px; background: #fff; }
+  .cl-item.done .cl-box { background: #4f46e5; }
+
+  /* ── TROUBLESHOOT ── */
+  .trouble { margin-top: 28px; page-break-before: always; }
+  .trouble-title { font-size: 14px; font-weight: 800; margin-bottom: 14px; }
+  .tr-item { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #e5e7eb; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+  .tr-problem { background: #fef2f2; padding: 10px 14px; font-size: 12px; font-weight: 600; color: #991b1b; border-right: 1px solid #fecaca; }
+  .tr-solution { background: #fff; padding: 10px 14px; font-size: 12px; color: #333; }
+  .tr-solution code { background: #f3f4f6; border-radius: 3px; padding: 1px 5px; font-family: 'Courier New', monospace; font-size: 11px; color: #4f46e5; }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
+
+  /* ── FOOTER ── */
+  .footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #aaa; display: flex; justify-content: space-between; }
+
+  /* PAGE BREAK */
+  .pb { page-break-before: always; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- HEADER -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-label">Instagram AI Chatbot</div>
+      <div class="header-title">Implementation <span>Setup Guide</span></div>
+      <div class="header-sub">Step-by-step guide to deploy and configure the chatbot for a new client</div>
+    </div>
+    <div class="header-meta">
+      <strong>Affila / Manhattan</strong>
+      Internal Operations Doc<br>
+      Version 1.0 · 2026
+      <div><span class="time-badge">⏱ Estimated time: 30–45 min</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ACCOUNTS NEEDED -->
+<!-- ═══════════════════════════════════════════ -->
+<p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#888;margin-bottom:8px;">Accounts & Services Required</p>
+<table class="accounts">
+  <tr>
+    <th>Service</th>
+    <th>What You Need</th>
+    <th>Cost</th>
+    <th>Env Variable</th>
+  </tr>
+  <tr>
+    <td><strong>Vercel</strong></td>
+    <td>New project (your account or client's)</td>
+    <td><span class="pill pill-free">Free</span></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><strong>Neon Postgres</strong></td>
+    <td>Created directly from Vercel dashboard</td>
+    <td><span class="pill pill-free">Free</span></td>
+    <td><code>POSTGRES_URL</code></td>
+  </tr>
+  <tr>
+    <td><strong>Google AI Studio</strong></td>
+    <td>Gemini API key (for LLM + embeddings)</td>
+    <td><span class="pill pill-free">Free</span></td>
+    <td><code>GEMINI_API_KEY</code></td>
+  </tr>
+  <tr>
+    <td><strong>ManyChat</strong></td>
+    <td>Pro plan connected to client's Instagram</td>
+    <td><span class="pill pill-paid">~$15/mo</span></td>
+    <td><code>MANYCHAT_API_KEY</code></td>
+  </tr>
+  <tr>
+    <td><strong>Dashboard Password</strong></td>
+    <td>You choose — client uses this to log in</td>
+    <td><span class="pill pill-free">—</span></td>
+    <td><code>AUTH_PASSWORD</code></td>
+  </tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 1: API KEYS -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-num">Phase 1</div>
+    <div class="phase-title">Get API Keys</div>
+    <div class="phase-duration">~5 min</div>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">1</div>Google Gemini API Key</div>
+      <ol class="steps">
+        <li>Go to <strong>aistudio.google.com/apikey</strong> — log in with a Google account</li>
+        <li>Click <strong>"Create API Key"</strong></li>
+        <li>Copy the key (starts with <code>AIza...</code>)</li>
+        <li>Save it — this is your <code>GEMINI_API_KEY</code></li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">2</div>ManyChat API Key</div>
+      <ol class="steps">
+        <li>Go to <strong>manychat.com</strong> — create an account or log in</li>
+        <li>Connect the client's Instagram: <strong>Settings → Channels → Instagram</strong>
+          <br><span style="color:#888; font-size:11px; padding-left:0;">⚠ Client must have an Instagram Business or Creator account linked to a Facebook Page</span>
+        </li>
+        <li>Activate <strong>Pro Plan</strong> (~$15/mo) — required for External Requests</li>
+        <li>Go to <strong>Settings → API → Get API Key</strong></li>
+        <li>Copy the key — this is your <code>MANYCHAT_API_KEY</code></li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">3</div>Dashboard Password</div>
+      <ol class="steps">
+        <li>Choose a password the client will use to access their dashboard</li>
+        <li>Example format: <code>clientname-chatbot-2026</code></li>
+        <li>Save it — this is your <code>AUTH_PASSWORD</code></li>
+      </ol>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 2: VERCEL -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-num">Phase 2</div>
+    <div class="phase-title">Create Vercel Project</div>
+    <div class="phase-duration">~5 min</div>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">1</div>Import the repository</div>
+      <ol class="steps">
+        <li>Go to <strong>vercel.com/new</strong> and log in</li>
+        <li>Click <strong>"Import Git Repository"</strong> — connect GitHub if needed</li>
+        <li>Select the <code>instagram-chatbot</code> repository</li>
+        <li>Set <strong>Framework Preset</strong> to <strong>"Other"</strong></li>
+        <li>Leave Build Command and Output Directory as-is (pulled from <code>vercel.json</code>)</li>
+        <li><strong>Do NOT deploy yet</strong> — set environment variables first</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">2</div>Set Environment Variables</div>
+      <p style="font-size:12px;color:#555;margin-bottom:10px;">Add these in <strong>Settings → Environment Variables</strong> (or during import). Skip <code>POSTGRES_URL</code> for now — it will be added automatically in Phase 3.</p>
+      <div class="env-wrap">
+        <table class="env">
+          <tr><td>GEMINI_API_KEY</td><td>Your Google AI Studio key (<code>AIza...</code>)</td></tr>
+          <tr><td>MANYCHAT_API_KEY</td><td>Your ManyChat API key</td></tr>
+          <tr><td>AUTH_PASSWORD</td><td>Dashboard login password you chose</td></tr>
+          <tr><td>POSTGRES_URL</td><td style="color:#888;">⚠ Skip for now — added automatically in Phase 3</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 3: DATABASE -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-num">Phase 3</div>
+    <div class="phase-title">Create & Initialize Database</div>
+    <div class="phase-duration">~8 min</div>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">1</div>Create Neon Postgres from Vercel</div>
+      <ol class="steps">
+        <li>In your Vercel project, click the <strong>Storage</strong> tab</li>
+        <li>Click <strong>"Create Database"</strong> → select <strong>"Neon Serverless Postgres"</strong></li>
+        <li>Name it (e.g., <code>clientname-db</code>), choose region <strong>US East 1</strong></li>
+        <li>Click <strong>"Create"</strong> — Vercel auto-adds <code>POSTGRES_URL</code> to your env vars</li>
+        <li>Verify: <strong>Settings → Environment Variables</strong> → confirm <code>POSTGRES_URL</code> starts with <code>postgresql://...</code></li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">2</div>Run the SQL Schema</div>
+      <p style="font-size:12px;color:#555;margin-bottom:8px;">This creates all 5 tables and indexes. Use either option:</p>
+
+      <p style="font-size:12px;font-weight:700;margin-bottom:4px;">Option A — Neon Console (recommended):</p>
+      <ol class="steps">
+        <li>Go to <strong>console.neon.tech</strong> → log in → select your project</li>
+        <li>Go to <strong>SQL Editor</strong></li>
+        <li>Paste the SQL below and click <strong>"Run"</strong></li>
+      </ol>
+
+      <p style="font-size:12px;font-weight:700;margin:10px 0 4px;">Option B — Terminal:</p>
+      <div class="code"><span class="kw">psql</span> <span class="str">"YOUR_POSTGRES_URL"</span> -f lib/schema.sql</div>
+
+      <p style="font-size:12px;font-weight:700;margin:12px 0 6px;">Full SQL to run <span style="font-weight:400;color:#888;">(contents of lib/schema.sql)</span>:</p>
+      <div class="code"><span class="kw">CREATE EXTENSION</span> IF NOT EXISTS vector;
+
+<span class="kw">CREATE TABLE</span> IF NOT EXISTS conversations (
+  id <span class="val">SERIAL PRIMARY KEY</span>,
+  manychat_user_id <span class="val">TEXT UNIQUE NOT NULL</span>,
+  username <span class="val">TEXT NOT NULL DEFAULT</span> <span class="str">''</span>,
+  follower_count <span class="val">INTEGER NOT NULL DEFAULT</span> 0,
+  requires_human <span class="val">BOOLEAN NOT NULL DEFAULT</span> FALSE,
+  ai_muted <span class="val">BOOLEAN NOT NULL DEFAULT</span> FALSE,
+  created_at <span class="val">TIMESTAMPTZ NOT NULL DEFAULT</span> NOW(),
+  updated_at <span class="val">TIMESTAMPTZ NOT NULL DEFAULT</span> NOW()
+);
+
+<span class="kw">CREATE TABLE</span> IF NOT EXISTS messages (
+  id <span class="val">SERIAL PRIMARY KEY</span>,
+  conversation_id <span class="val">INTEGER NOT NULL REFERENCES</span> conversations(id),
+  text <span class="val">TEXT NOT NULL</span>,
+  sender <span class="val">TEXT NOT NULL CHECK</span> (sender IN (<span class="str">'user'</span>, <span class="str">'ai'</span>, <span class="str">'human'</span>)),
+  created_at <span class="val">TIMESTAMPTZ NOT NULL DEFAULT</span> NOW()
+);
+
+<span class="kw">CREATE TABLE</span> IF NOT EXISTS events (
+  id <span class="val">SERIAL PRIMARY KEY</span>,
+  title <span class="val">TEXT NOT NULL</span>,
+  date <span class="val">TEXT NOT NULL</span>,
+  location <span class="val">TEXT NOT NULL DEFAULT</span> <span class="str">''</span>,
+  description <span class="val">TEXT NOT NULL DEFAULT</span> <span class="str">''</span>,
+  created_at <span class="val">TIMESTAMPTZ NOT NULL DEFAULT</span> NOW()
+);
+
+<span class="kw">CREATE TABLE</span> IF NOT EXISTS settings (
+  key <span class="val">TEXT PRIMARY KEY</span>,
+  value <span class="val">TEXT NOT NULL</span>
+);
+
+<span class="kw">CREATE TABLE</span> IF NOT EXISTS knowledge_chunks (
+  id <span class="val">SERIAL PRIMARY KEY</span>,
+  content <span class="val">TEXT NOT NULL</span>,
+  embedding <span class="val">vector(768) NOT NULL</span>,
+  created_at <span class="val">TIMESTAMPTZ NOT NULL DEFAULT</span> NOW()
+);
+
+<span class="kw">CREATE INDEX</span> IF NOT EXISTS idx_messages_conversation_id ON messages(conversation_id);
+<span class="kw">CREATE INDEX</span> IF NOT EXISTS idx_conversations_requires_human ON conversations(requires_human);
+<span class="kw">CREATE INDEX</span> IF NOT EXISTS idx_conversations_manychat_user_id ON conversations(manychat_user_id);
+
+<span class="cmt">-- Default settings (customize per client in Phase 5)</span>
+<span class="kw">INSERT INTO</span> settings (key, value) <span class="kw">VALUES</span>
+  (<span class="str">'system_prompt'</span>, <span class="str">'You are a helpful assistant...'</span>),
+  (<span class="str">'tone'</span>, <span class="str">'casual'</span>)
+<span class="kw">ON CONFLICT</span> (key) <span class="kw">DO NOTHING</span>;</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE BREAK -->
+<div class="pb"></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 4: DEPLOY -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-num">Phase 4</div>
+    <div class="phase-title">Deploy & Verify</div>
+    <div class="phase-duration">~5 min</div>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">1</div>Trigger the deploy</div>
+      <ol class="steps">
+        <li>If you imported from Git in Phase 2, Vercel may have already deployed automatically</li>
+        <li>To deploy manually from your terminal:</li>
+      </ol>
+      <div class="code"><span class="kw">npx vercel</span> --prod</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">2</div>Verify dashboard loads</div>
+      <ol class="steps">
+        <li>Open your project URL (e.g., <code>https://your-project.vercel.app</code>)</li>
+        <li>You should see the login screen — sign in with your <code>AUTH_PASSWORD</code></li>
+        <li>Dashboard should load empty (no conversations yet)</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">3</div>Test the webhook endpoint</div>
+      <p style="font-size:12px;color:#555;margin-bottom:8px;">Run this curl from your terminal to confirm the AI is responding:</p>
+      <div class="code"><span class="kw">curl</span> -X POST <span class="url">https://YOUR-PROJECT.vercel.app/api/webhooks/manychat/inbound</span> \
+  -H <span class="str">"Content-Type: application/json"</span> \
+  -d <span class="str">'{"user_id":"test1","text":"hi","username":"test","follower_count":100}'</span></div>
+      <div class="success">Expected response: <code>{"status":"ok","response":"..."}</code> — the AI's reply will be in the <code>response</code> field.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 5: CUSTOMIZE -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-num">Phase 5</div>
+    <div class="phase-title">Customize for the Client</div>
+    <div class="phase-duration">~5 min</div>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">1</div>Set the System Prompt — from the Dashboard</div>
+      <ol class="steps">
+        <li>Go to the dashboard → <strong>Settings</strong> tab</li>
+        <li>Edit the <strong>System Prompt</strong> with the client's business info:
+          <br><span style="color:#888;font-size:11px;">Business name, services, hours, order rules, collaboration policy, handoff triggers</span>
+        </li>
+        <li>Set the <strong>Tone</strong> (casual / friendly / professional)</li>
+        <li>Click <strong>Save</strong></li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">2</div>Adjust the follower threshold for collaborations — in code</div>
+      <p style="font-size:12px;color:#555;margin-bottom:8px;">The collaboration handoff threshold is hardcoded in <code>lib/agent.ts</code>. Change before deploying:</p>
+      <div class="code"><span class="cmt">// lib/agent.ts — find this line and update the number:</span>
+if (collabKeywords.some((kw) => lowerMessage.includes(kw)) && followerCount > <span class="key">3700</span>) {
+  <span class="cmt">// ↑ Change 3700 to the client's desired threshold</span>
+  return true;
+}</div>
+      <div class="warn"><strong>Remember:</strong> After changing this file, run <code>vercel --prod</code> again to redeploy.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">3</div>Upload the Knowledge Base</div>
+      <ol class="steps">
+        <li>Go to the dashboard → <strong>Settings → Knowledge Base</strong></li>
+        <li>Paste the client's business content: full menu, FAQ, policies, services, etc.</li>
+        <li>Click <strong>"Replace All"</strong> to set the initial knowledge base</li>
+        <li>Verify the document count updates to confirm chunks were stored</li>
+      </ol>
+      <div class="info">The AI uses this content for semantic search (RAG) — the more complete it is, the more accurate the responses.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 6: MANYCHAT -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-num">Phase 6</div>
+    <div class="phase-title">Configure ManyChat</div>
+    <div class="phase-duration">~10 min</div>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">1</div>Create the Custom Field</div>
+      <ol class="steps">
+        <li><strong>Settings → Custom Fields → + New Custom Field</strong></li>
+        <li>Name: <code>ai_response</code> &nbsp;|&nbsp; Type: <strong>Text</strong></li>
+        <li>Click <strong>Create</strong></li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">2</div>Create the Flow</div>
+      <ol class="steps">
+        <li><strong>Automation → + New Flow</strong> → Name it <strong>"AI Chatbot"</strong> → Start from Scratch</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">3</div>Add Trigger</div>
+      <ol class="steps">
+        <li>Click <strong>"Add Trigger"</strong> → Channel: <strong>Instagram</strong></li>
+        <li>Type: <strong>"A person sends a message to your Instagram account"</strong></li>
+        <li>Select <strong>"All Messages"</strong> → Apply</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">4</div>Add External Request block</div>
+      <ol class="steps">
+        <li>Click <strong>"+"</strong> below trigger → select <strong>"External Request"</strong></li>
+        <li>Configure:</li>
+      </ol>
+      <table class="data" style="margin-top:8px;">
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Request Type</td><td><code>POST</code></td></tr>
+        <tr><td>URL</td><td><code>https://YOUR-PROJECT.vercel.app/api/webhooks/manychat/inbound</code></td></tr>
+        <tr><td>Header — Key</td><td><code>Content-Type</code></td></tr>
+        <tr><td>Header — Value</td><td><code>application/json</code></td></tr>
+      </table>
+
+      <p style="font-size:12px;font-weight:700;margin:12px 0 5px;">Body (JSON format):</p>
+      <div class="code">{
+  <span class="key">"user_id"</span>: <span class="str">"{{user_id}}"</span>,           <span class="cmt">← System Fields → User ID</span>
+  <span class="key">"text"</span>: <span class="str">"{{last_input_text}}"</span>,  <span class="cmt">← System Fields → Last Input Text</span>
+  <span class="key">"username"</span>: <span class="str">"{{username}}"</span>,      <span class="cmt">← System Fields → Username</span>
+  <span class="key">"follower_count"</span>: {{ig_follower_count}} <span class="cmt">← Instagram → Follower Count (no quotes!)</span>
+}</div>
+
+      <p style="font-size:12px;font-weight:700;margin:12px 0 5px;">Response Mapping:</p>
+      <table class="data">
+        <tr><th>JSONPath</th><th>Custom Field</th></tr>
+        <tr><td><code>$.response</code></td><td><code>ai_response</code></td></tr>
+      </table>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">5</div>Add Send Message block</div>
+      <ol class="steps">
+        <li>Click <strong>"+"</strong> below the External Request block → <strong>"Send Message"</strong></li>
+        <li>In the message body, insert only: <code>{{ai_response}}</code> (use the {x} button)</li>
+      </ol>
+      <div class="warn"><strong>Do not add extra text</strong> — the AI already generates a complete, on-brand response.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><div class="step-num">6</div>Publish</div>
+      <ol class="steps">
+        <li>Confirm the flow looks like this:</li>
+      </ol>
+      <div class="flow" style="margin:10px 0 10px 20px;">
+        <div class="flow-box">Trigger: IG message</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">External Request: POST webhook</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green">Send Message: {{ai_response}}</div>
+      </div>
+      <ol class="steps">
+        <li>Click <strong>"Publish"</strong> (top right) — the chatbot is now live</li>
+      </ol>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 7: FINAL TEST -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-num">Phase 7</div>
+    <div class="phase-title">Final End-to-End Test</div>
+    <div class="phase-duration">~2 min</div>
+  </div>
+  <div class="phase-body">
+    <ol class="steps">
+      <li>From a <strong>different Instagram account</strong> (not the client's), send a DM to the client's account</li>
+      <li>Write something like: <em>"Hi! What services do you offer?"</em></li>
+      <li>You should receive an AI response within a few seconds</li>
+      <li>Open the dashboard (<code>https://your-project.vercel.app</code>) and verify:
+        <br>→ The conversation appears in the <strong>Inbox</strong>
+        <br>→ Both the user message and AI reply are visible
+      </li>
+    </ol>
+    <div class="success"><strong>All good!</strong> The chatbot is live. Share the dashboard URL and password with the client.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHECKLIST -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="checklist">
+  <div class="checklist-title">☑ Quick Deployment Checklist</div>
+  <div class="cl-grid">
+    <div class="cl-item"><div class="cl-box"></div> Gemini API key obtained</div>
+    <div class="cl-item"><div class="cl-box"></div> ManyChat account created & Instagram connected</div>
+    <div class="cl-item"><div class="cl-box"></div> ManyChat Pro plan activated</div>
+    <div class="cl-item"><div class="cl-box"></div> ManyChat API key obtained</div>
+    <div class="cl-item"><div class="cl-box"></div> Dashboard password chosen</div>
+    <div class="cl-item"><div class="cl-box"></div> Vercel project created</div>
+    <div class="cl-item"><div class="cl-box"></div> All 4 env vars set in Vercel</div>
+    <div class="cl-item"><div class="cl-box"></div> Neon database created via Vercel</div>
+    <div class="cl-item"><div class="cl-box"></div> SQL schema executed (all 5 tables created)</div>
+    <div class="cl-item"><div class="cl-box"></div> Follower threshold updated in <code>lib/agent.ts</code></div>
+    <div class="cl-item"><div class="cl-box"></div> Deployed to Vercel (production)</div>
+    <div class="cl-item"><div class="cl-box"></div> Dashboard accessible + login works</div>
+    <div class="cl-item"><div class="cl-box"></div> System prompt customized for client</div>
+    <div class="cl-item"><div class="cl-box"></div> Knowledge base uploaded</div>
+    <div class="cl-item"><div class="cl-box"></div> ManyChat custom field <code>ai_response</code> created</div>
+    <div class="cl-item"><div class="cl-box"></div> ManyChat flow built and published</div>
+    <div class="cl-item"><div class="cl-box"></div> End-to-end DM test passed</div>
+    <div class="cl-item"><div class="cl-box"></div> Dashboard URL + password shared with client</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TROUBLESHOOTING -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="trouble">
+  <div class="trouble-title">Troubleshooting</div>
+
+  <div class="tr-item">
+    <div class="tr-problem">Dashboard doesn't load</div>
+    <div class="tr-solution">Check that the Vercel deploy succeeded — go to your project in Vercel and check the Deployments tab for errors</div>
+  </div>
+  <div class="tr-item">
+    <div class="tr-problem">Login fails</div>
+    <div class="tr-solution">Verify <code>AUTH_PASSWORD</code> in Vercel → Settings → Environment Variables matches what you're entering</div>
+  </div>
+  <div class="tr-item">
+    <div class="tr-problem">Webhook returns 500 error</div>
+    <div class="tr-solution">Open Vercel → your project → <strong>Logs</strong> tab to see the full error. Usually a missing env var or DB connection issue</div>
+  </div>
+  <div class="tr-item">
+    <div class="tr-problem">AI doesn't generate a response</div>
+    <div class="tr-solution">Verify <code>GEMINI_API_KEY</code> is correct and active in Vercel env vars</div>
+  </div>
+  <div class="tr-item">
+    <div class="tr-problem">ManyChat doesn't hit the webhook</div>
+    <div class="tr-solution">Confirm the flow is <strong>Published</strong> (not just saved). Check the URL in the External Request block — must match exactly including <code>https://</code></div>
+  </div>
+  <div class="tr-item">
+    <div class="tr-problem">Messages don't appear in dashboard</div>
+    <div class="tr-solution">Check <code>POSTGRES_URL</code> is set and the schema was applied. Run a quick query in Neon Console: <code>SELECT * FROM conversations LIMIT 5;</code></div>
+  </div>
+  <div class="tr-item">
+    <div class="tr-problem">"Wrong token" error in logs</div>
+    <div class="tr-solution"><code>MANYCHAT_API_KEY</code> is invalid or expired — regenerate it in ManyChat → Settings → API</div>
+  </div>
+  <div class="tr-item">
+    <div class="tr-problem">follower_count always shows 0</div>
+    <div class="tr-solution">In ManyChat body JSON, make sure <code>{{ig_follower_count}}</code> has no quotes around it — it must be a number, not a string</div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>Instagram AI Chatbot — Implementation Setup Guide · Internal Doc</span>
+  <span>Affila / Manhattan · 2026</span>
+</div>
+
+</div>
+</body>
+</html>

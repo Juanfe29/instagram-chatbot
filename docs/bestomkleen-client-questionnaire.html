@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1a1a; background: #fff; font-size: 13px; line-height: 1.65; }
+  .page { padding: 48px 58px; }
+
+  /* HEADER */
+  .header { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 3px solid #1a73e8; padding-bottom: 20px; margin-bottom: 30px; }
+  .header-left .label { font-size: 11px; color: #1a73e8; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 5px; }
+  .header-left h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
+  .header-left .sub { font-size: 12px; color: #777; margin-top: 4px; }
+  .header-right { text-align: right; font-size: 11.5px; color: #555; line-height: 1.8; }
+  .header-right strong { color: #1a1a1a; }
+
+  /* INTRO */
+  .intro { background: #f0f6ff; border: 1px solid #c5dcf8; border-radius: 8px; padding: 14px 18px; margin-bottom: 28px; font-size: 12.5px; color: #333; line-height: 1.7; }
+  .intro strong { color: #1a73e8; }
+
+  /* SECTION */
+  .section { margin-bottom: 26px; page-break-inside: avoid; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .section-icon { background: #1a73e8; color: #fff; font-size: 12px; font-weight: 800; min-width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .section-title { font-size: 14.5px; font-weight: 800; color: #1a1a1a; }
+  .section-desc { font-size: 11.5px; color: #888; font-weight: 400; margin-left: 6px; }
+
+  /* QUESTION CARD */
+  .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .q-grid.single { grid-template-columns: 1fr; }
+  .q-card { border: 1px solid #e0e8f5; border-radius: 8px; padding: 13px 15px; background: #fff; }
+  .q-card.full { grid-column: 1 / -1; }
+  .q-label { font-size: 11.5px; font-weight: 700; color: #1a73e8; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+  .q-label .tag { background: #fff0e0; color: #d35400; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-label .tag.optional { background: #eef7ee; color: #27ae60; }
+  .q-text { font-size: 12.5px; color: #222; line-height: 1.55; margin-bottom: 8px; }
+  .q-hint { font-size: 11px; color: #999; font-style: italic; margin-bottom: 8px; }
+  .q-answer { border: none; border-bottom: 1.5px dashed #c5dcf8; width: 100%; padding: 6px 2px; font-size: 12.5px; color: #1a1a1a; background: transparent; outline: none; min-height: 22px; }
+  .q-answer.tall { min-height: 52px; border-bottom: none; border: 1.5px dashed #c5dcf8; border-radius: 4px; padding: 6px 8px; resize: none; }
+  .q-answer.tall-lg { min-height: 72px; border-bottom: none; border: 1.5px dashed #c5dcf8; border-radius: 4px; padding: 6px 8px; resize: none; }
+
+  /* CHECKLIST */
+  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 4px; }
+  .check-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #333; }
+  .checkbox { width: 14px; height: 14px; border: 2px solid #1a73e8; border-radius: 3px; flex-shrink: 0; background: #fff; }
+
+  /* RADIO GROUP */
+  .radio-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .radio-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #333; background: #f5f9ff; border: 1px solid #c5dcf8; border-radius: 20px; padding: 4px 12px; }
+  .radio-dot { width: 13px; height: 13px; border: 2px solid #1a73e8; border-radius: 50%; flex-shrink: 0; background: #fff; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid #e8eef8; margin: 20px 0; }
+
+  /* NOTES BOX */
+  .notes-box { border: 1.5px dashed #c5dcf8; border-radius: 8px; padding: 14px 16px; min-height: 80px; margin-top: 8px; background: #fafcff; }
+
+  /* FOOTER */
+  .footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #e0e8f5; font-size: 11px; color: #bbb; display: flex; justify-content: space-between; }
+  .footer strong { color: #1a73e8; }
+
+  /* HIGHLIGHT NOTE */
+  .hl-note { background: #fff8e1; border-left: 4px solid #f39c12; border-radius: 0 6px 6px 0; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: #5d4037; }
+  .hl-note strong { color: #e67e22; }
+
+  /* PAGE BREAK */
+  .page-break { page-break-before: always; padding-top: 36px; }
+
+  /* SIGNATURE */
+  .sig-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .sig-field { border-bottom: 1.5px solid #bbb; padding-bottom: 4px; }
+  .sig-label { font-size: 10.5px; color: #aaa; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="label">AI Chatbot Onboarding</div>
+      <h1>Client Questionnaire</h1>
+      <div class="sub">Bestom Kleen — NYC Cleaning Service</div>
+    </div>
+    <div class="header-right">
+      <strong>Bestom Kleen</strong><br>
+      bestomkleennyc@gmail.com<br>
+      (917) 676-3257<br>
+      New York City & New Jersey
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    This questionnaire helps us configure your <strong>AI chatbot</strong> to handle customer inquiries on Instagram DMs automatically — answering questions about services, scheduling, pricing, and more. The more detail you provide, the more accurate and on-brand your chatbot will be. This typically takes <strong>15–20 minutes</strong> to complete.
+  </div>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SECTION 1: BUSINESS BASICS -->
+  <!-- ─────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">1</div>
+      <div class="section-title">Business Basics <span class="section-desc">— Foundational info the AI will always have access to</span></div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card">
+        <div class="q-label">Business Name <span class="tag">Required</span></div>
+        <div class="q-text">What is the official name of your business?</div>
+        <div class="q-answer">Bestom Kleen</div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Instagram Handle <span class="tag">Required</span></div>
+        <div class="q-text">Your Instagram username (the one receiving DMs)</div>
+        <div class="q-answer"></div>
+      </div>
+      <div class="q-card full">
+        <div class="q-label">One-Line Business Description <span class="tag">Required</span></div>
+        <div class="q-text">How would you describe your business in one sentence? This will be part of the AI's identity.</div>
+        <div class="q-hint">e.g., "We provide premium residential and vacation rental cleaning services in NYC and NJ."</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Service Areas <span class="tag">Required</span></div>
+        <div class="q-text">Which cities, boroughs, or zones do you currently cover?</div>
+        <div class="q-hint">e.g., All 5 NYC boroughs, Jersey City, Hoboken, etc.</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Hours of Operation <span class="tag">Required</span></div>
+        <div class="q-text">When do you accept bookings / respond to clients?</div>
+        <div class="q-hint">Current website shows Mon–Sun 11AM–4PM. Is this still accurate?</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card full">
+        <div class="q-label">Website & Social Links <span class="tag optional">Optional</span></div>
+        <div class="q-text">List any links you want the AI to share with customers</div>
+        <div class="q-hint">Website, booking page, Instagram, Facebook, TikTok, etc.</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SECTION 2: SERVICES & PRICING -->
+  <!-- ─────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">2</div>
+      <div class="section-title">Services & Pricing <span class="section-desc">— What you offer and how much it costs</span></div>
+    </div>
+
+    <div class="hl-note">
+      <strong>Why this matters:</strong> Pricing is the #1 question customers ask in DMs. If you don't share exact prices, we'll train the AI to direct them to request a quote — but the more detail you give, the better the AI can pre-qualify leads.
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Services You Offer <span class="tag">Required</span></div>
+        <div class="q-text">Check all that apply and add any additional services below:</div>
+        <div class="checklist" style="margin-top:10px;">
+          <div class="check-item"><div class="checkbox"></div> Standard Residential Cleaning</div>
+          <div class="check-item"><div class="checkbox"></div> Deep Cleaning</div>
+          <div class="check-item"><div class="checkbox"></div> Vacation / Airbnb Rental Cleaning</div>
+          <div class="check-item"><div class="checkbox"></div> Move-In / Move-Out Cleaning</div>
+          <div class="check-item"><div class="checkbox"></div> Post-Construction Cleaning</div>
+          <div class="check-item"><div class="checkbox"></div> Office / Commercial Cleaning</div>
+          <div class="check-item"><div class="checkbox"></div> One-Time Cleaning</div>
+          <div class="check-item"><div class="checkbox"></div> Recurring Cleaning (weekly/biweekly/monthly)</div>
+          <div class="check-item"><div class="checkbox"></div> Laundry / Folding</div>
+          <div class="check-item"><div class="checkbox"></div> Window Cleaning</div>
+        </div>
+        <div style="margin-top:10px; font-size:12px; color:#888;">Other services not listed above:</div>
+        <textarea class="q-answer tall" style="margin-top:4px;"></textarea>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Pricing Structure <span class="tag">Required</span></div>
+        <div class="q-text">How do you price your services? Describe your pricing model as clearly as possible.</div>
+        <div class="q-hint">e.g., flat rate by apartment size, hourly rate, quote-based, per-room, etc. Include starting prices if possible.</div>
+        <textarea class="q-answer tall-lg"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Starting Price (if applicable) <span class="tag optional">Optional</span></div>
+        <div class="q-text">What is the minimum / starting price for a standard cleaning?</div>
+        <div class="q-hint">e.g., "Starting at $120 for a studio"</div>
+        <div class="q-answer"></div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do You Share Prices in DMs? <span class="tag">Required</span></div>
+        <div class="q-text">Should the AI give price estimates, or direct customers to request a quote?</div>
+        <div class="radio-group">
+          <div class="radio-item"><div class="radio-dot"></div> Give estimates</div>
+          <div class="radio-item"><div class="radio-dot"></div> Always request quote</div>
+          <div class="radio-item"><div class="radio-dot"></div> Depends on service</div>
+        </div>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">What's NOT Included <span class="tag optional">Optional</span></div>
+        <div class="q-text">Are there any tasks, areas, or items your team does NOT clean? List exclusions so the AI can set correct expectations.</div>
+        <div class="q-hint">e.g., "We don't clean inside ovens", "We don't do exterior windows above floor 2", "No biohazard cleaning"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Add-Ons / Extras <span class="tag optional">Optional</span></div>
+        <div class="q-text">Do you offer any paid add-ons customers can request?</div>
+        <div class="q-hint">e.g., inside fridge cleaning +$30, inside oven +$25, laundry folding +$20/hour</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SECTION 3: BOOKING & SCHEDULING -->
+  <!-- ─────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">3</div>
+      <div class="section-title">Booking & Scheduling <span class="section-desc">— How customers book and what to expect</span></div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card">
+        <div class="q-label">How Do Customers Book? <span class="tag">Required</span></div>
+        <div class="q-text">What is the booking process?</div>
+        <div class="radio-group">
+          <div class="radio-item"><div class="radio-dot"></div> DM on Instagram</div>
+          <div class="radio-item"><div class="radio-dot"></div> Phone call</div>
+          <div class="radio-item"><div class="radio-dot"></div> Online form / website</div>
+          <div class="radio-item"><div class="radio-dot"></div> Text message</div>
+          <div class="radio-item"><div class="radio-dot"></div> Email</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Advance Notice Required <span class="tag">Required</span></div>
+        <div class="q-text">How much advance notice do you need to schedule a cleaning?</div>
+        <div class="q-hint">e.g., "At least 48 hours notice", "Same-day available sometimes"</div>
+        <div class="q-answer"></div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Availability / Scheduling Days <span class="tag">Required</span></div>
+        <div class="q-text">Which days do you provide cleaning services?</div>
+        <div class="checklist">
+          <div class="check-item"><div class="checkbox"></div> Monday</div>
+          <div class="check-item"><div class="checkbox"></div> Tuesday</div>
+          <div class="check-item"><div class="checkbox"></div> Wednesday</div>
+          <div class="check-item"><div class="checkbox"></div> Thursday</div>
+          <div class="check-item"><div class="checkbox"></div> Friday</div>
+          <div class="check-item"><div class="checkbox"></div> Saturday</div>
+          <div class="check-item"><div class="checkbox"></div> Sunday</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Cancellation Policy <span class="tag">Required</span></div>
+        <div class="q-text">What is your cancellation or rescheduling policy?</div>
+        <div class="q-hint">e.g., "24-hour cancellation notice required or 50% fee applies"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card full">
+        <div class="q-label">Booking Link / Form URL <span class="tag optional">Optional</span></div>
+        <div class="q-text">Do you have a direct booking link or contact form the AI should share?</div>
+        <div class="q-answer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SECTION 4: AGENT PERSONALITY -->
+  <!-- ─────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">4</div>
+      <div class="section-title">Agent Personality & Tone <span class="section-desc">— How your AI will sound to customers</span></div>
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Agent Name <span class="tag">Required</span></div>
+        <div class="q-text">What should the AI introduce itself as? This can be a made-up assistant name or just your business name.</div>
+        <div class="q-hint">e.g., "Kleen Assistant", "Hi, I'm Mia from Bestom Kleen!", or just "Bestom Kleen Support"</div>
+        <div class="q-answer"></div>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Tone of Voice <span class="tag">Required</span></div>
+        <div class="q-text">How should the AI communicate with your customers? Select one or describe your own:</div>
+        <div class="radio-group" style="margin-top:8px;">
+          <div class="radio-item"><div class="radio-dot"></div> Warm & Friendly</div>
+          <div class="radio-item"><div class="radio-dot"></div> Professional & Formal</div>
+          <div class="radio-item"><div class="radio-dot"></div> Casual & Conversational</div>
+          <div class="radio-item"><div class="radio-dot"></div> Brief & Direct (no fluff)</div>
+          <div class="radio-item"><div class="radio-dot"></div> Energetic & Enthusiastic</div>
+        </div>
+        <div style="margin-top:10px; font-size:11.5px; color:#888;">Describe your ideal tone in your own words (optional):</div>
+        <textarea class="q-answer tall" style="margin-top:4px;"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Emoji Usage <span class="tag">Required</span></div>
+        <div class="q-text">Should the AI use emojis in responses?</div>
+        <div class="radio-group">
+          <div class="radio-item"><div class="radio-dot"></div> Yes, use them freely</div>
+          <div class="radio-item"><div class="radio-dot"></div> Occasionally (1–2 max)</div>
+          <div class="radio-item"><div class="radio-dot"></div> No emojis at all</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Response Language <span class="tag">Required</span></div>
+        <div class="q-text">In which language(s) should the AI respond?</div>
+        <div class="radio-group">
+          <div class="radio-item"><div class="radio-dot"></div> English only</div>
+          <div class="radio-item"><div class="radio-dot"></div> Spanish only</div>
+          <div class="radio-item"><div class="radio-dot"></div> Match customer's language</div>
+          <div class="radio-item"><div class="radio-dot"></div> Other:</div>
+        </div>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">What 3 Words Describe Your Brand? <span class="tag">Required</span></div>
+        <div class="q-text">Choose 3 adjectives that best represent your brand identity. The AI will embody these traits.</div>
+        <div class="q-hint">e.g., Reliable, Spotless, Professional — or: Friendly, Detailed, Trustworthy</div>
+        <div class="q-answer"></div>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Things the AI Should NEVER Say or Do <span class="tag">Required</span></div>
+        <div class="q-text">List any phrases, commitments, or behaviors you want the AI to strictly avoid.</div>
+        <div class="q-hint">e.g., "Never guarantee same-day availability", "Don't mention competitor names", "Never quote a price without a full address"</div>
+        <textarea class="q-answer tall-lg"></textarea>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Signature Greeting / Closing <span class="tag optional">Optional</span></div>
+        <div class="q-text">Do you have a specific way you like to open or close messages?</div>
+        <div class="q-hint">e.g., Opening: "Hi there! Thanks for reaching out to Bestom Kleen 🌟" — Closing: "We look forward to making your space shine!"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SECTION 5: COMMON QUESTIONS / FAQs -->
+  <!-- ─────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">5</div>
+      <div class="section-title">Common Customer Questions <span class="section-desc">— Train the AI with real answers</span></div>
+    </div>
+
+    <div class="hl-note">
+      Answer as many of these as possible. These become the AI's knowledge base and allow it to respond accurately without guessing.
+    </div>
+
+    <div class="q-grid single">
+      <div class="q-card">
+        <div class="q-label">Do you bring your own supplies/equipment?</div>
+        <div class="q-hint">e.g., "Yes, we bring all supplies and equipment" or "We use the client's products by request"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Are you insured / bonded?</div>
+        <div class="q-hint">e.g., "Yes, fully insured and bonded" — customers ask this frequently</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do I need to be home during the cleaning?</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">How long does a typical cleaning take?</div>
+        <div class="q-hint">e.g., "A studio takes ~1.5 hours, a 2BR takes ~3 hours"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do you offer recurring cleaning discounts?</div>
+        <div class="q-hint">e.g., "10% off weekly bookings, 5% off biweekly"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">What payment methods do you accept?</div>
+        <div class="q-hint">e.g., Cash, Zelle, Venmo, Credit Card, etc.</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do you service pets-in-home properties?</div>
+        <div class="q-hint">e.g., "Yes, we're pet-friendly" or "We require pets to be secured during cleaning"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">What eco-friendly / green products do you use?</div>
+        <div class="q-hint">Leave blank if this doesn't apply</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">What happens if something gets damaged?</div>
+        <div class="q-hint">e.g., "We have a damage policy — contact us within 24 hours"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do you offer a satisfaction guarantee?</div>
+        <div class="q-hint">e.g., "If you're not happy, we'll re-clean the area at no charge"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Any other common questions your customers ask?</div>
+        <textarea class="q-answer tall-lg"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SECTION 6: HUMAN HANDOFF -->
+  <!-- ─────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">6</div>
+      <div class="section-title">Human Handoff Rules <span class="section-desc">— When should a real person take over?</span></div>
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Handoff Triggers <span class="tag">Required</span></div>
+        <div class="q-text">In which situations should the AI stop responding and flag the conversation for you to handle personally?</div>
+        <div class="checklist" style="margin-top:8px;">
+          <div class="check-item"><div class="checkbox"></div> Customer is angry or frustrated</div>
+          <div class="check-item"><div class="checkbox"></div> Customer reports damage or a complaint</div>
+          <div class="check-item"><div class="checkbox"></div> Request for a custom or unusual service</div>
+          <div class="check-item"><div class="checkbox"></div> Customer wants a price negotiation</div>
+          <div class="check-item"><div class="checkbox"></div> Commercial / large property inquiry</div>
+          <div class="check-item"><div class="checkbox"></div> Recurring contract discussion</div>
+          <div class="check-item"><div class="checkbox"></div> Refund or cancellation request</div>
+          <div class="check-item"><div class="checkbox"></div> AI cannot answer a question after 2 tries</div>
+        </div>
+        <div style="margin-top:10px; font-size:11.5px; color:#888;">Other situations:</div>
+        <textarea class="q-answer tall" style="margin-top:4px;"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Handoff Message <span class="tag">Required</span></div>
+        <div class="q-text">What should the AI say when handing off to a real person?</div>
+        <div class="q-hint">e.g., "Our team will follow up shortly to assist you personally!"</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Response Time When Handling Manually <span class="tag">Required</span></div>
+        <div class="q-text">How quickly should customers expect a human reply after handoff?</div>
+        <div class="q-hint">e.g., "Within 1 hour during business hours"</div>
+        <div class="q-answer"></div>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Your Name (for the AI to reference) <span class="tag">Required</span></div>
+        <div class="q-text">What is the name of the owner / person who handles escalated conversations?</div>
+        <div class="q-hint">The AI will say e.g. "Our team will follow up" — do you want it to use your first name?</div>
+        <div class="q-answer"></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SECTION 7: SPECIAL OFFERS & PROMOTIONS -->
+  <!-- ─────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">7</div>
+      <div class="section-title">Promotions & Special Offers <span class="section-desc">— Active deals the AI should mention</span></div>
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Current Active Promotions <span class="tag optional">Optional</span></div>
+        <div class="q-text">List any active discounts, first-time customer offers, or seasonal promotions.</div>
+        <div class="q-hint">e.g., "First cleaning 15% off", "Book 3 cleanings get 1 free", "Summer deep clean special"</div>
+        <textarea class="q-answer tall-lg"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Referral Program <span class="tag optional">Optional</span></div>
+        <div class="q-text">Do you have a referral or loyalty program?</div>
+        <textarea class="q-answer tall"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Gift Cards / Gift Cleanings <span class="tag optional">Optional</span></div>
+        <div class="q-text">Do you sell gift cards or gift cleaning packages?</div>
+        <div class="radio-group">
+          <div class="radio-item"><div class="radio-dot"></div> Yes</div>
+          <div class="radio-item"><div class="radio-dot"></div> No</div>
+          <div class="radio-item"><div class="radio-dot"></div> Interested in offering this</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ─────────────────────────────────────── -->
+  <!-- SECTION 8: ADDITIONAL CONTEXT -->
+  <!-- ─────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">8</div>
+      <div class="section-title">Additional Context <span class="section-desc">— Anything else that makes your business unique</span></div>
+    </div>
+
+    <div class="q-grid single">
+      <div class="q-card">
+        <div class="q-label">Your Unique Value Proposition <span class="tag">Required</span></div>
+        <div class="q-text">What makes Bestom Kleen different from other cleaning services in NYC? Why should a customer choose you?</div>
+        <div class="q-hint">This will be part of the AI's pitch when customers compare options.</div>
+        <textarea class="q-answer tall-lg"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Client Types You Serve Best <span class="tag optional">Optional</span></div>
+        <div class="q-text">Who is your ideal customer? Any verticals you want the AI to prioritize?</div>
+        <div class="checklist" style="margin-top:8px;">
+          <div class="check-item"><div class="checkbox"></div> Busy NYC professionals</div>
+          <div class="check-item"><div class="checkbox"></div> Airbnb / short-term rental hosts</div>
+          <div class="check-item"><div class="checkbox"></div> Families with kids or pets</div>
+          <div class="check-item"><div class="checkbox"></div> Property managers / real estate agents</div>
+          <div class="check-item"><div class="checkbox"></div> Corporate / office clients</div>
+          <div class="check-item"><div class="checkbox"></div> Post-party or event cleanup</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Reviews / Testimonials to Highlight <span class="tag optional">Optional</span></div>
+        <div class="q-text">Share 1–2 short customer quotes the AI can reference when building trust.</div>
+        <textarea class="q-answer tall-lg"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Anything Else We Should Know <span class="tag optional">Optional</span></div>
+        <div class="q-text">Any additional policies, context, or information you want the AI to have?</div>
+        <div class="notes-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SIGNATURE -->
+  <div style="margin-top: 20px;">
+    <div style="font-size: 12.5px; font-weight: 700; margin-bottom: 14px; color: #1a1a1a;">Sign-off & Approval</div>
+    <div style="font-size: 12px; color: #555; margin-bottom: 16px; line-height: 1.6;">
+      By signing below, you confirm that the information provided in this questionnaire is accurate and authorize its use in configuring your AI chatbot. You understand that the chatbot's accuracy depends on the completeness of this form.
+    </div>
+    <div class="sig-row">
+      <div>
+        <div class="sig-field"></div>
+        <div class="sig-label">Client Signature</div>
+      </div>
+      <div>
+        <div class="sig-field"></div>
+        <div class="sig-label">Full Name</div>
+      </div>
+      <div>
+        <div class="sig-field"></div>
+        <div class="sig-label">Date</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>AI Chatbot Onboarding — Bestom Kleen | Confidential</span>
+    <span>Prepared by <strong>Manhattan</strong> · Affila</span>
+  </div>
+
+</div>
+</body>
+</html>

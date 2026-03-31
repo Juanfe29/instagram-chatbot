@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1c1c1c;
+    background: #fff;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .page { padding: 52px 62px; }
+
+  /* ── HEADER ── */
+  .header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 36px; }
+  .header-left { flex: 1; }
+  .brand-line { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .brand-dot { width: 6px; height: 6px; border-radius: 50%; background: #c9a96e; }
+  .brand-label { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #c9a96e; }
+  .header-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 300; letter-spacing: -0.5px; color: #1c1c1c; line-height: 1.15; }
+  .header-title em { font-style: italic; color: #c9a96e; }
+  .header-sub { font-size: 11.5px; color: #888; margin-top: 6px; font-weight: 300; letter-spacing: 0.3px; }
+  .header-right { text-align: right; font-size: 11px; color: #666; line-height: 2; border-left: 1px solid #e8e0d5; padding-left: 22px; margin-left: 24px; }
+  .header-right strong { color: #1c1c1c; font-weight: 600; font-size: 12px; display: block; margin-bottom: 2px; }
+
+  /* ── GOLD RULE ── */
+  .gold-rule { height: 1px; background: linear-gradient(to right, #c9a96e, #e8ddd0, #fff); margin-bottom: 28px; }
+
+  /* ── INTRO ── */
+  .intro { display: flex; gap: 18px; margin-bottom: 32px; }
+  .intro-accent { width: 3px; background: #c9a96e; border-radius: 2px; flex-shrink: 0; }
+  .intro-text { font-size: 12.5px; color: #444; line-height: 1.75; font-weight: 300; }
+  .intro-text strong { color: #1c1c1c; font-weight: 600; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 28px; }
+  .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #e8e0d5; }
+  .section-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; font-weight: 300; color: #c9a96e; min-width: 22px; line-height: 1; }
+  .section-title { font-size: 13px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #1c1c1c; }
+  .section-note { font-size: 11px; color: #999; font-weight: 300; margin-left: 4px; text-transform: none; letter-spacing: 0; }
+
+  /* ── QUESTION CARD ── */
+  .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .q-grid.cols1 { grid-template-columns: 1fr; }
+  .q-card { border: 1px solid #ede8e0; border-radius: 4px; padding: 14px 16px; background: #fdfbf8; }
+  .q-card.full { grid-column: 1 / -1; }
+  .q-card.accent { border-color: #d4b896; background: #fdf8f2; }
+
+  .q-label { font-size: 10.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #c9a96e; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 9px; font-weight: 600; letter-spacing: 0.5px; padding: 2px 7px; border-radius: 10px; text-transform: uppercase; }
+  .badge.req { background: #fdf0e0; color: #c9732a; }
+  .badge.opt { background: #eef7ee; color: #3a8c4a; }
+
+  .q-question { font-size: 12.5px; color: #2a2a2a; margin-bottom: 5px; font-weight: 400; line-height: 1.55; }
+  .q-hint { font-size: 11px; color: #aaa; font-style: italic; margin-bottom: 9px; line-height: 1.5; }
+  .q-line { border: none; border-bottom: 1px solid #d4c9b8; width: 100%; padding: 5px 2px; font-size: 12.5px; color: #1c1c1c; background: transparent; outline: none; min-height: 20px; font-family: inherit; }
+  .q-box { border: 1px solid #d4c9b8; border-radius: 3px; width: 100%; padding: 7px 8px; font-size: 12.5px; color: #1c1c1c; background: transparent; outline: none; min-height: 54px; resize: none; font-family: inherit; line-height: 1.6; }
+  .q-box.lg { min-height: 76px; }
+  .q-box.xl { min-height: 96px; }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .opt-pill { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #333; background: #f5f0ea; border: 1px solid #e0d5c5; border-radius: 20px; padding: 4px 12px; font-weight: 400; }
+  .opt-circle { width: 12px; height: 12px; border: 1.5px solid #c9a96e; border-radius: 50%; flex-shrink: 0; }
+  .opt-sq { width: 12px; height: 12px; border: 1.5px solid #c9a96e; border-radius: 2px; flex-shrink: 0; }
+
+  /* ── CHECKLIST ── */
+  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 16px; margin-top: 8px; }
+  .chk { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #333; }
+  .chk-box { width: 13px; height: 13px; border: 1.5px solid #c9a96e; border-radius: 2px; flex-shrink: 0; }
+
+  /* ── CALLOUT ── */
+  .callout { background: #fdf5e8; border: 1px solid #e8d5b0; border-radius: 4px; padding: 12px 16px; margin-bottom: 14px; font-size: 12px; color: #5a4a2a; line-height: 1.65; }
+  .callout strong { color: #a07020; }
+
+  /* ── PAGE BREAK ── */
+  .pb { page-break-before: always; padding-top: 48px; }
+
+  /* ── SIGNATURE ── */
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 22px; }
+  .sig-line { border-bottom: 1px solid #bbb; padding-bottom: 3px; min-height: 26px; }
+  .sig-lbl { font-size: 10px; color: #aaa; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  .footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid #e8e0d5; font-size: 10.5px; color: #bbb; display: flex; justify-content: space-between; align-items: center; }
+  .footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 13px; color: #c9a96e; font-weight: 300; font-style: italic; }
+
+  .divider { border: none; border-top: 1px solid #ede8e0; margin: 22px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="brand-line">
+        <div class="brand-dot"></div>
+        <div class="brand-label">AI Chatbot — Client Onboarding</div>
+      </div>
+      <div class="header-title">Client <em>Questionnaire</em></div>
+      <div class="header-sub">Flaweless Studio + Shop — Luxury Events & Private Dining · New York City</div>
+    </div>
+    <div class="header-right">
+      <strong>Flaweless</strong>
+      12 White Street, Tribeca<br>
+      New York, NY 10013<br>
+      info@flaweless.com<br>
+      +1 (917) 426-1025
+    </div>
+  </div>
+
+  <div class="gold-rule"></div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="intro-accent"></div>
+    <div class="intro-text">
+      This questionnaire allows us to configure an <strong>AI concierge</strong> for your Instagram DMs — one that speaks in Flaweless's voice, qualifies inquiries, shares the right information, and escalates conversations to you at the right moment. Please be as detailed as possible. Accuracy here directly determines how well the AI represents your brand.
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 1 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div class="section-title">Business Essentials <span class="section-note">— What the AI always knows</span></div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card">
+        <div class="q-label">Brand Name <span class="badge req">Required</span></div>
+        <div class="q-question">Official brand name as it should appear in all responses</div>
+        <div class="q-line">Flaweless</div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Instagram Handle <span class="badge req">Required</span></div>
+        <div class="q-question">The account that will receive DMs</div>
+        <div class="q-hint">Current: @flawelesslife — confirm or update</div>
+        <div class="q-line"></div>
+      </div>
+      <div class="q-card full">
+        <div class="q-label">Brand Elevator Pitch <span class="badge req">Required</span></div>
+        <div class="q-question">How would you describe Flaweless in 2–3 sentences to someone who has never heard of it? This becomes the AI's core identity.</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Founder / Public Face <span class="badge req">Required</span></div>
+        <div class="q-question">Name and role to reference (e.g., when escalating or attributing the brand story)</div>
+        <div class="q-hint">e.g., "Christine Cole, founder, chef & sommelier"</div>
+        <div class="q-line">Christine Cole — Founder, Chef & Sommelier</div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Locations / Venues <span class="badge req">Required</span></div>
+        <div class="q-question">List all venues the AI should reference when customers ask about location</div>
+        <div class="q-hint">e.g., Tribeca Loft Studio, SoHo Rooftop, client-hosted events</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Operating Hours / Contact Hours <span class="badge req">Required</span></div>
+        <div class="q-question">When should customers expect responses?</div>
+        <div class="q-hint">Current website: Mon–Fri 10AM–6PM. Is this still accurate?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Key Links to Share <span class="badge opt">Optional</span></div>
+        <div class="q-question">Any URLs the AI should reference for bookings, shop, press, etc.</div>
+        <div class="q-hint">e.g., shop.flaweless.com, booking form, Substack, etc.</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card full">
+        <div class="q-label">Press / Credibility Points <span class="badge opt">Optional</span></div>
+        <div class="q-question">Which media features or awards should the AI reference when establishing credibility?</div>
+        <div class="q-hint">e.g., "As featured in NYT, Robb Report, Town & Country" — useful for high-value inquiries</div>
+        <textarea class="q-box"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ─────────────── SECTION 2 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <div class="section-title">Services & Experiences <span class="section-note">— What you offer and how to present it</span></div>
+    </div>
+
+    <div class="callout">
+      <strong>Why this matters:</strong> Customers will ask "what do you do?" in many ways. Define each offering precisely so the AI can pitch the right service to the right person — and never overpromise or confuse your tiers.
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Services Offered <span class="badge req">Required</span></div>
+        <div class="q-question">Check all that apply and describe each briefly in the space below:</div>
+        <div class="checklist">
+          <div class="chk"><div class="chk-box"></div> Supper Club Experiences (ticketed)</div>
+          <div class="chk"><div class="chk-box"></div> Private Chef Dinners (in-home)</div>
+          <div class="chk"><div class="chk-box"></div> Private Event Hosting at Studio</div>
+          <div class="chk"><div class="chk-box"></div> Corporate Off-Sites & Retreats</div>
+          <div class="chk"><div class="chk-box"></div> Weddings & Custom Celebrations</div>
+          <div class="chk"><div class="chk-box"></div> Happy Hours & Cocktail Events</div>
+          <div class="chk"><div class="chk-box"></div> Hospitality / Entertaining Consulting</div>
+          <div class="chk"><div class="chk-box"></div> Retail Shop (hostess gifts)</div>
+          <div class="chk"><div class="chk-box"></div> Catering for External Venues</div>
+          <div class="chk"><div class="chk-box"></div> Culinary / Entertaining Classes</div>
+        </div>
+        <div style="margin-top: 10px; font-size: 11px; color: #aaa;">Other services:</div>
+        <textarea class="q-box" style="margin-top: 4px;"></textarea>
+      </div>
+
+      <div class="q-card full accent">
+        <div class="q-label">Supper Club Details <span class="badge req">Required</span></div>
+        <div class="q-question">Describe "The Entertainer" and any other supper club series: format, guest count, price, frequency, and how people get tickets.</div>
+        <div class="q-hint">Current website states $160+/person for 8–14 guests. Please confirm and expand.</div>
+        <textarea class="q-box lg"></textarea>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Private Event Offering — What's Included <span class="badge req">Required</span></div>
+        <div class="q-question">For a privately booked event (corporate or personal), what is typically included and what is the standard capacity / price range?</div>
+        <textarea class="q-box lg"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Minimum Guest Count <span class="badge req">Required</span></div>
+        <div class="q-question">What is the minimum and maximum guest count for private events?</div>
+        <div class="q-hint">e.g., "Minimum 8 guests, maximum 40"</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Lead Time Required <span class="badge req">Required</span></div>
+        <div class="q-question">How far in advance must an event be booked?</div>
+        <div class="q-hint">e.g., "At least 3 weeks for private events, 72h for smaller experiences"</div>
+        <textarea class="q-box"></textarea>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Pricing Structure <span class="badge req">Required</span></div>
+        <div class="q-question">Describe your pricing model in as much detail as you're comfortable sharing publicly. Should the AI share prices, ranges, or only direct to a consultation?</div>
+        <textarea class="q-box lg"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">What's NOT Included / Exclusions <span class="badge opt">Optional</span></div>
+        <div class="q-question">Anything you don't offer that customers often ask about?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Add-Ons / Customization Options <span class="badge opt">Optional</span></div>
+        <div class="q-question">Can customers add florals, photographers, music, wine pairings, etc.?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="pb"></div>
+
+  <!-- ─────────────── SECTION 3 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div class="section-title">Booking & Inquiry Process <span class="section-note">— How prospects become clients</span></div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Inquiry Flow <span class="badge req">Required</span></div>
+        <div class="q-question">Walk us through the exact steps from first DM to confirmed booking. The AI will guide customers through this process.</div>
+        <textarea class="q-box lg"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">How to Request a Quote / Consultation <span class="badge req">Required</span></div>
+        <div class="q-question">What information do you need from a customer before you can provide a proposal?</div>
+        <div class="q-hint">e.g., event date, guest count, type of occasion, venue, budget range</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Booking / Deposit Policy <span class="badge req">Required</span></div>
+        <div class="q-question">How is a booking confirmed? Is a deposit required?</div>
+        <div class="q-hint">e.g., "50% deposit required to hold date; remainder due 1 week before event"</div>
+        <textarea class="q-box"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Cancellation & Refund Policy <span class="badge req">Required</span></div>
+        <div class="q-question">What is your policy for cancellations, reschedules, and refunds?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Preferred Contact Method for Consultation <span class="badge req">Required</span></div>
+        <div class="q-question">Once a lead is qualified, how should they book a consultation?</div>
+        <div class="options">
+          <div class="opt-pill"><div class="opt-circle"></div> Phone call</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Email</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Online form</div>
+          <div class="opt-pill"><div class="opt-circle"></div> DM continues</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Calendly/link</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ─────────────── SECTION 4 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <div class="section-title">Agent Voice & Personality <span class="section-note">— How your AI concierge sounds</span></div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Concierge Name <span class="badge req">Required</span></div>
+        <div class="q-question">What should the AI introduce itself as? Can be a persona name or simply "Flaweless" — avoid "AI" or "bot" language.</div>
+        <div class="q-hint">e.g., "Hi, I'm Cleo from Flaweless — how can I help you?" or "You've reached the Flaweless concierge"</div>
+        <div class="q-line"></div>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Tone of Voice <span class="badge req">Required</span></div>
+        <div class="q-question">Select the tone that best reflects how Flaweless speaks to clients, or describe your own:</div>
+        <div class="options">
+          <div class="opt-pill"><div class="opt-circle"></div> Warm & Elevated</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Sophisticated & Poised</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Inviting & Conversational</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Bold & Confident</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Gracious & Detail-Oriented</div>
+        </div>
+        <div style="margin-top: 10px; font-size: 11px; color: #aaa;">Describe in your own words (optional):</div>
+        <textarea class="q-box" style="margin-top: 4px;"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Three Words That Define the Brand <span class="badge req">Required</span></div>
+        <div class="q-question">Choose 3 adjectives the AI should embody in every message.</div>
+        <div class="q-hint">e.g., Refined · Warm · Intentional</div>
+        <div class="q-line"></div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Emoji Usage <span class="badge req">Required</span></div>
+        <div class="q-question">Emojis in responses?</div>
+        <div class="options">
+          <div class="opt-pill"><div class="opt-circle"></div> Never — keep it clean</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Sparingly (1 max)</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Tastefully (2–3)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Language(s) <span class="badge req">Required</span></div>
+        <div class="q-question">What language(s) should the AI use?</div>
+        <div class="options">
+          <div class="opt-pill"><div class="opt-circle"></div> English only</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Match customer's language</div>
+          <div class="opt-pill"><div class="opt-circle"></div> English + French</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Other:</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Response Length <span class="badge req">Required</span></div>
+        <div class="q-question">How long should AI messages be?</div>
+        <div class="options">
+          <div class="opt-pill"><div class="opt-circle"></div> Brief (1–2 sentences)</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Moderate (3–5 sentences)</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Full & detailed</div>
+          <div class="opt-pill"><div class="opt-circle"></div> Depends on question</div>
+        </div>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Signature Opening / Welcome Message <span class="badge opt">Optional</span></div>
+        <div class="q-question">Write the exact greeting you'd like the AI to use when it first responds to a new DM.</div>
+        <textarea class="q-box"></textarea>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Phrases / Words to Avoid <span class="badge req">Required</span></div>
+        <div class="q-question">Are there any words, expressions, or commitments the AI must never use?</div>
+        <div class="q-hint">e.g., "Never say 'affordable'", "Avoid 'ASAP'", "Don't promise same-week availability", "Never use 'cheap'"</div>
+        <textarea class="q-box"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="pb"></div>
+
+  <!-- ─────────────── SECTION 5 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <div class="section-title">Frequently Asked Questions <span class="section-note">— Train the AI with real answers</span></div>
+    </div>
+
+    <div class="callout">
+      <strong>These become the AI's knowledge base.</strong> Answer every question you regularly receive in DMs. The more specific you are, the less often you'll need to intervene manually.
+    </div>
+
+    <div class="q-grid cols1">
+      <div class="q-card">
+        <div class="q-label">What types of events do you host / cater?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Can you come to my venue / home, or does it have to be at your space?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do you accommodate dietary restrictions (vegan, gluten-free, allergies)?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">What does the menu look like — is it fixed or customizable?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do you handle florals, décor, and music, or just food & beverage?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Is Christine Cole personally present at every event?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do you ship or deliver items from the shop?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">What is the next available supper club date and how do I get tickets?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do you work with corporate budgets / can you issue invoices?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Do you have a waitlist or membership for returning guests?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">What makes Flaweless different from a regular caterer or event planner?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Other common questions your DMs receive:</div>
+        <textarea class="q-box xl"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ─────────────── SECTION 6 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">06</div>
+      <div class="section-title">Human Handoff <span class="section-note">— When Christine / your team takes over</span></div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Escalation Triggers <span class="badge req">Required</span></div>
+        <div class="q-question">In which situations should the AI stop and flag the conversation for your personal attention?</div>
+        <div class="checklist">
+          <div class="chk"><div class="chk-box"></div> High-value inquiry (large corporate event)</div>
+          <div class="chk"><div class="chk-box"></div> Media, press, or partnership inquiry</div>
+          <div class="chk"><div class="chk-box"></div> Wedding inquiry</div>
+          <div class="chk"><div class="chk-box"></div> Custom multi-day experience request</div>
+          <div class="chk"><div class="chk-box"></div> Guest complaint or bad experience</div>
+          <div class="chk"><div class="chk-box"></div> Refund or dispute</div>
+          <div class="chk"><div class="chk-box"></div> VIP or celebrity client</div>
+          <div class="chk"><div class="chk-box"></div> AI cannot answer after 2 attempts</div>
+          <div class="chk"><div class="chk-box"></div> Customer explicitly requests Christine</div>
+          <div class="chk"><div class="chk-box"></div> International inquiry</div>
+        </div>
+        <div style="margin-top: 10px; font-size: 11px; color: #aaa;">Other escalation situations:</div>
+        <textarea class="q-box" style="margin-top: 4px;"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Handoff Message <span class="badge req">Required</span></div>
+        <div class="q-question">What should the AI say when escalating a conversation?</div>
+        <div class="q-hint">e.g., "I'll pass this along to Christine — she'll personally be in touch shortly."</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Expected Human Response Time <span class="badge req">Required</span></div>
+        <div class="q-question">How quickly will you (or your team) respond once a conversation is escalated?</div>
+        <div class="q-hint">e.g., "Within 24 business hours"</div>
+        <div class="q-line"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Who Handles Escalated DMs? <span class="badge req">Required</span></div>
+        <div class="q-question">Is it Christine personally, or a team member? Provide name(s).</div>
+        <div class="q-line"></div>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Lead Qualification Before Escalating <span class="badge opt">Optional</span></div>
+        <div class="q-question">Should the AI collect specific info before handing off? (e.g., date, budget, guest count)</div>
+        <textarea class="q-box"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="pb"></div>
+
+  <!-- ─────────────── SECTION 7 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">07</div>
+      <div class="section-title">Upcoming Events & Announcements <span class="section-note">— Time-sensitive info</span></div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Upcoming Supper Clubs / Events <span class="badge req">Required</span></div>
+        <div class="q-question">List any confirmed upcoming events the AI should mention when customers ask about availability. Include date, name, price, and ticket link.</div>
+        <textarea class="q-box xl"></textarea>
+      </div>
+      <div class="q-card full">
+        <div class="q-label">2026 World Cup / Flaweless SoHo Residence <span class="badge opt">Optional</span></div>
+        <div class="q-question">Describe the Flaweless SoHo Residence initiative so the AI can pitch it to relevant inquiries.</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card full">
+        <div class="q-label">Active Promotions or Seasonal Offers <span class="badge opt">Optional</span></div>
+        <div class="q-question">Any current discounts, early-bird pricing, or limited offers the AI should mention?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ─────────────── SECTION 8 ─────────────── -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">08</div>
+      <div class="section-title">Brand Positioning & Context <span class="section-note">— Depth for complex conversations</span></div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card full">
+        <div class="q-label">Ideal Client Profile <span class="badge req">Required</span></div>
+        <div class="q-question">Who is your ideal client? Describe them so the AI can recognize and prioritize high-fit leads.</div>
+        <div class="q-hint">e.g., NYC-based executives, corporate event planners with $5K+ budgets, individuals celebrating milestones, Airbnb hosts, etc.</div>
+        <textarea class="q-box"></textarea>
+      </div>
+
+      <div class="q-card full">
+        <div class="q-label">Competitor Differentiation <span class="badge req">Required</span></div>
+        <div class="q-question">How should the AI position Flaweless against standard caterers, event planners, or restaurant private dining rooms when a customer is comparing options?</div>
+        <textarea class="q-box lg"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Testimonials / Social Proof <span class="badge opt">Optional</span></div>
+        <div class="q-question">Share 1–2 short client quotes the AI can reference to build trust.</div>
+        <textarea class="q-box"></textarea>
+      </div>
+      <div class="q-card">
+        <div class="q-label">Anything Else We Should Know <span class="badge opt">Optional</span></div>
+        <div class="q-question">Any policies, nuances, or context that makes Flaweless's service unique?</div>
+        <textarea class="q-box"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SIGNATURE -->
+  <div style="margin-top: 20px;">
+    <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; font-weight: 300; font-style: italic; color: #c9a96e; margin-bottom: 12px;">Sign-off & Authorization</div>
+    <div style="font-size: 12px; color: #666; line-height: 1.7; margin-bottom: 18px;">
+      By signing below, you confirm that the information provided is accurate and authorize its use to configure your AI concierge. You understand that the quality of responses depends directly on the completeness of this form.
+    </div>
+    <div class="sig-grid">
+      <div>
+        <div class="sig-line"></div>
+        <div class="sig-lbl">Client Signature</div>
+      </div>
+      <div>
+        <div class="sig-line"></div>
+        <div class="sig-lbl">Full Name & Title</div>
+      </div>
+      <div>
+        <div class="sig-line"></div>
+        <div class="sig-lbl">Date</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>AI Concierge Onboarding — Flaweless Studio + Shop · Confidential</span>
+    <span class="footer-brand">Manhattan · Affila</span>
+  </div>
+
+</div>
+</body>
+</html>

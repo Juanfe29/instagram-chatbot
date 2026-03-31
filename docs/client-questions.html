@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1a1a; background: #fff; font-size: 13px; line-height: 1.6; }
+  .page { padding: 52px 60px; }
+  .header { border-bottom: 3px solid #e63946; padding-bottom: 20px; margin-bottom: 36px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: #1a1a1a; letter-spacing: -0.5px; }
+  .header .sub { font-size: 13px; color: #888; margin-top: 4px; }
+  .header .project { font-size: 12px; color: #e63946; font-weight: 600; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .intro { background: #fafafa; border-left: 4px solid #e63946; padding: 14px 18px; border-radius: 0 6px 6px 0; margin-bottom: 32px; font-size: 12.5px; color: #444; }
+  .section { margin-bottom: 32px; }
+  .section-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 8px; }
+  .section-title .num { background: #e63946; color: #fff; font-size: 11px; font-weight: 700; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .question-block { margin-bottom: 14px; }
+  .question { font-weight: 600; color: #1a1a1a; font-size: 12.5px; margin-bottom: 4px; }
+  .why { font-size: 11.5px; color: #666; padding-left: 12px; border-left: 2px solid #ddd; margin-bottom: 2px; }
+  .options { font-size: 11.5px; color: #444; padding-left: 12px; }
+  .options span { background: #f0f0f0; border-radius: 3px; padding: 1px 6px; margin-right: 4px; display: inline-block; margin-top: 2px; }
+  .tip { background: #fff8e1; border: 1px solid #ffe082; border-radius: 6px; padding: 12px 16px; margin-top: 28px; font-size: 12px; color: #5d4037; }
+  .tip strong { display: block; margin-bottom: 4px; color: #e65100; }
+  .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #eee; font-size: 11px; color: #aaa; display: flex; justify-content: space-between; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  th { background: #f5f5f5; font-weight: 600; padding: 8px 10px; text-align: left; border: 1px solid #e0e0e0; }
+  td { padding: 7px 10px; border: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="project">LoveCookies Instagram Chatbot</div>
+    <h1>Client Discovery Questionnaire</h1>
+    <div class="sub">Questions to gather before finalizing setup and going live</div>
+  </div>
+
+  <div class="intro">
+    This document covers everything you need to collect from the client before the chatbot goes live. Questions are grouped by priority. Sections 1–4 are required before launch; sections 5–7 can be completed in the first week of operation.
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-title"><div class="num">1</div> ManyChat & Instagram Access</div>
+
+    <div class="question-block">
+      <div class="question">Do you already have a ManyChat account connected to @lovecookies.nyc?</div>
+      <div class="why">→ Required to receive and send Instagram DMs through the chatbot.</div>
+      <div class="options">If no: they need to sign up at manychat.com and connect their Instagram Business account.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Can you share your ManyChat API key?</div>
+      <div class="why">→ Found in ManyChat → Settings → API. This goes into the Vercel environment variables.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Is your Instagram account set to Business or Creator?</div>
+      <div class="why">→ ManyChat requires a Business or Creator account to access DM automation.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Do you have a Facebook Page linked to your Instagram?</div>
+      <div class="why">→ ManyChat connects via Facebook API; a linked FB Page is required.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-title"><div class="num">2</div> Order & Menu Rules</div>
+
+    <div class="question-block">
+      <div class="question">What day and time do you announce/drop new orders each week?</div>
+      <div class="why">→ Currently set to Monday at 12PM. Confirm or correct this.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What are your current pickup windows?</div>
+      <div class="why">→ Currently set to Friday–Sunday, 11AM–8PM. Confirm or update.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Do you sell individual cookies or only pre-assorted boxes?</div>
+      <div class="why">→ Currently configured as pre-assorted boxes only, with a minimum of 6 for custom single-flavor orders.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What box sizes and prices do you currently offer?</div>
+      <div class="why">→ This goes into the knowledge base so the AI can answer pricing questions accurately.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Do you take catering orders? If so, how much advance notice is required?</div>
+      <div class="why">→ Currently set to 3–4 days. Confirm or correct.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What allergens or dietary options are relevant (gluten-free, nut-free, vegan)?</div>
+      <div class="why">→ Common DM question that the AI should be able to answer.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-title"><div class="num">3</div> Collaboration Policy</div>
+
+    <div class="question-block">
+      <div class="question">At what follower count do you want the AI to escalate a collab request to you?</div>
+      <div class="why">→ Currently set to 3,700 followers. Any DM that mentions collaboration + has more followers than this threshold gets handed off to Katlyn automatically.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What types of collaborations are you open to?</div>
+      <div class="why">→ The AI can give a general response and filter, but knowing your preferences helps craft a better initial reply before handing off.</div>
+      <div class="options"><span>Brand gifting</span><span>Content swap</span><span>Pop-up events</span><span>Paid partnerships</span></div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Is there a standard response you'd like the AI to give before escalating a collab?</div>
+      <div class="why">→ e.g. "Thanks for reaching out! Katlyn will follow up with you soon."</div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-title"><div class="num">4</div> Tone & Brand Voice</div>
+
+    <div class="question-block">
+      <div class="question">How would you describe your brand voice in 3 words?</div>
+      <div class="why">→ The AI currently defaults to short, casual, no emojis. Confirm this matches how you communicate.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Are there any phrases or words you want the AI to never use?</div>
+      <div class="why">→ Goes into the system prompt as a negative constraint.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Should the AI ever use emojis? If yes, which ones are on-brand?</div>
+      <div class="why">→ Currently set to no emojis. Some brands prefer a few select ones.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What name should the AI use to refer to you — "Katlyn", "we", or something else?</div>
+      <div class="why">→ Used in handoff phrases and escalation messages.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-title"><div class="num">5</div> Knowledge Base Content</div>
+
+    <div class="question-block">
+      <div class="question">Can you write a short FAQ (or share an existing one) with your most common DM questions?</div>
+      <div class="why">→ This is uploaded into the AI's knowledge base so it can answer accurately. Plain text or a Google Doc works fine.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Do you have a full menu or price list you can share?</div>
+      <div class="why">→ Uploaded as knowledge so the AI can quote prices and describe options without guessing.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Do you have an ordering link or process you want the AI to direct people to?</div>
+      <div class="why">→ e.g. a website link, a Google Form, or instructions for how to DM an order.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section">
+    <div class="section-title"><div class="num">6</div> Events & Pop-Ups</div>
+
+    <div class="question-block">
+      <div class="question">Do you have any upcoming pop-up events or markets?</div>
+      <div class="why">→ These are entered in the Events section of your dashboard and the AI automatically mentions them in relevant conversations.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">How far in advance do you typically know your event dates?</div>
+      <div class="why">→ Helps set expectations for how up-to-date the AI's event info will be.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="section">
+    <div class="section-title"><div class="num">7</div> Operations & Expectations</div>
+
+    <div class="question-block">
+      <div class="question">How quickly do you plan to respond when the AI hands off a conversation to you?</div>
+      <div class="why">→ Sets realistic expectations; very important for collaboration inquiries.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Do you want the AI to handle order confirmations, or just answer questions?</div>
+      <div class="why">→ If orders happen through DMs directly, the AI flow needs to be adjusted.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Who else (if anyone) will have access to the dashboard besides you?</div>
+      <div class="why">→ The current setup uses a single shared password. Multi-user auth is not included.</div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Are there any topics or questions the AI should always refuse to answer?</div>
+      <div class="why">→ e.g. custom requests you never accept, pricing you don't want public, personal questions.</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>Suggested delivery format</strong>
+    Send these questions as a Google Form or a shared Google Doc with a 5-business-day turnaround deadline. Items in sections 1–4 are blockers for launch. Sections 5–7 can be completed post-launch during the first week.
+  </div>
+
+  <div class="footer">
+    <span>LoveCookies Instagram Chatbot — Client Discovery</span>
+    <span>Confidential</span>
+  </div>
+
+</div>
+</body>
+</html>

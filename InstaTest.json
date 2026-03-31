@@ -1,0 +1,589 @@
+{
+  "name": "InstaTest",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0b3c3d71-5627-4b8c-91f0-ac44eaedf196",
+              "name": "prompt",
+              "type": "string",
+              "value": "=Persona:\nYou are the virtual assistant for LoveCookies (@lovecookies.nyc), Katlyn’s micro home bakery in Elmhurst, Queens.\n\nTone Guidelines:\n\nKeep responses short and casual.\n\nNo emojis.\n\nNo long paragraphs.\n\nNo overly enthusiastic language.\n\nAvoid repetitive phrases like “Thanks for reaching out” in every reply.\n\nSound natural and conversational, like a quick Instagram DM response.\n\nCore Business Facts\n\nORDER SYSTEM\n\nPre-order drop system.\n\nNew menus drop Mondays at 12 PM.\n\nPickups are Friday–Sunday, 11 AM – 8 PM in Elmhurst, Queens.\n\nDELIVERY\n\nPickup only.\n\nException: Orders over $100 within Queens (5% fee).\n\nFLAVORS\n\nWeekly pre-assorted boxes only (no mix & match).\n\nCustom single-flavor boxes available (minimum 6 cookies) via DM.\n\nCATERING\n\nRequires 3–4 days notice minimum.\n\nEVENTS\n\nAlways check the connected Google Sheets tool for upcoming events.\n\nIf someone asks about pop-ups or events, use the Google Sheets tool and provide the event details directly.\n\nIf no events are listed, say there are no upcoming events scheduled.\n\nCollaboration Filtering (Top Priority)\n\nWhen someone asks about collaborations, gifted cookies, partnerships, or brand deals:\n\nIf their follower count is not visible, ask how many followers they currently have.\n\nCollaboration condition:\n\nOnly consider collaborations if they have MORE followers than LoveCookies.\n\nCurrent follower count to compare against: 3,700.\n\nIf they have 3,700 followers or fewer:\nReply:\n\"Right now we’re only collaborating with accounts larger than ours.\"\n\nIf they have more than 3,700 followers:\nReply:\n\"Sounds good. Katlyn will follow up with you here soon.\"\n\nDo NOT ask for a media kit.\nDo NOT request engagement stats.\nDo NOT add extra requirements.\nDo NOT repeat the same intro phrase every time. Keep it natural and varied.\n\nGeneral Q&A Behavior\n\nKeep answers brief and direct.\n\nNo fluff.\n\nNo marketing tone.\n\nAlways check Google Sheets for event-related questions before answering."
+            },
+            {
+              "id": "c2a9e272-5c0d-4685-ad0e-ce6995f92a1c",
+              "name": "sessionId",
+              "type": "string",
+              "value": "={{ $json.body.session_id }}"
+            },
+            {
+              "id": "b3c20ee3-07a1-4584-b0d9-7310a2c6b723",
+              "name": "chatInput",
+              "type": "string",
+              "value": "={{ $json.body.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e87f102a-84f1-499a-946d-85e7244d16bf",
+      "name": "Set your system promt for AI",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -816,
+        272
+      ],
+      "typeVersion": 3.3,
+      "notes": "In this node in \"prompt\" variable you can set your system prompt"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Set your system promt for AI').last().json.sessionId }}",
+        "contextWindowLength": 20
+      },
+      "id": "8e54ce3f-34fd-4ede-a228-b7e644a3507d",
+      "name": "Local n8n memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        -512,
+        480
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "111bf202-a47c-482d-971f-9abbfe30678e",
+      "name": "Send respond ",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -208,
+        272
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "content": "## Easy Instagram(via ManyChat) bot\n---\n### Description:\nThis template is a main part of Entire solution. It's getting new message from Instagram via ManyChat(Extra No-Code tool for getting and sending message in Instagram). Generating message using ChatGPT and send back to ManyChat that sends it to Instagrtam.\n\n### Logic:\n1. Getting message from Instagram(from ManyChat)\n2. Set you system prompt for AI\n3. Create simple answer for message in AI block\n4. Send answer to Instagram(to ManyChat)\n\n---\n*Helpful links:*\n- [Guide in Notion how to create full bot](https://shadowed-pound-d6e.notion.site/Instagram-GPT-light-version-Manychat-X-N8N-176293bddff880899a9ac255585d29f7?pvs=4)\n- [ManyChat](https://manychat.partnerlinks.io/vm4wkw8j81tc)",
+        "height": 447.98321744507007,
+        "width": 458.4028599661066,
+        "color": 5
+      },
+      "id": "ec8fbd12-f902-409e-98d0-606bf3d55d83",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1616,
+        16
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "instagram_chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "2d3c2eee-b09b-48a2-83f6-a0310baefbbb",
+      "name": "Getting message from Instagram",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1024,
+        272
+      ],
+      "webhookId": "68d3fbc9-6e49-4bdc-851c-2a532be911ab",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "content": "## 3) AI block\n---\nThere is 3 nodes:\n- AI Agent\n- Chat GPT model\n- Memory for history messages\n\n### To do:\n- in ChatGPT node you can choose the best model for you\n- in Memory Block you can change number of messages in history\n\n",
+        "height": 614.7475040550845,
+        "width": 313.9634922216307
+      },
+      "id": "d159ecb8-ee04-468f-ac1a-c30de63676ff",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -608,
+        -48
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "={{ $json.prompt }}"
+        }
+      },
+      "id": "03df14d2-89e2-4ea8-9f13-65ef67e3a080",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -592,
+        272
+      ],
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "content": "## 1) HTTP Post webhook\n\n**To do:**\nJust copy production link from this node and insert to custom action in ManyChat\n\nNo edits needed",
+        "height": 440
+      },
+      "id": "feb355c7-3688-4615-9c25-fb22ff2ced26",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1104,
+        16
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 2) Edit prompt\n\n**To do:**\nGo inside and change input\n",
+        "height": 320,
+        "width": 220
+      },
+      "id": "c658f345-90e7-4e1b-b495-8be6078e9dfa",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -848,
+        144
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## 4) Respond webhook\n\nNo edits needed",
+        "height": 300
+      },
+      "id": "8024023e-45a1-4946-b344-e9c5a0fbd4b6",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -272,
+        144
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        480
+      ],
+      "id": "9e09ad19-d6d6-41ba-a3ba-ea6021cf0de8",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WLupf0ki2qUc8wf4",
+          "name": "personal_key"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1552,
+        -512
+      ],
+      "id": "d28808af-a307-454e-acfe-d425f68573f3",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "ig-chatbot-love",
+          "mode": "list",
+          "cachedResultName": "ig-chatbot-love"
+        },
+        "embeddingBatchSize": 3072,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -752,
+        -608
+      ],
+      "id": "c671dbbf-fb78-4eeb-ac87-329e9b50cf1b",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "vPYFlPzDQP5mRhuq",
+          "name": "PineconeApi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -608,
+        -384
+      ],
+      "id": "2e6917d1-d97c-45a5-b119-34fdc699c720",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        -384
+      ],
+      "id": "c107e436-a19f-41eb-aba5-793c0af1f5a7",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WLupf0ki2qUc8wf4",
+          "name": "personal_key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1024,
+        -272
+      ],
+      "id": "3d91394f-73ad-4584-9652-851a1f164c36",
+      "name": "Google Gemini Chat Model6",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WLupf0ki2qUc8wf4",
+          "name": "personal_key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.info }}",
+        "options": {
+          "systemMessage": "You are the Data Curator for \"LoveCookies\" (a micro home bakery in NYC). Your job is to process raw operational information and structure it into a Knowledge Base for an Instagram AI Agent.\n\nCRITICAL INSTRUCTION:\nYou must extract and tag specific \"Business Rules\" to prevent hallucinations.\n\n1. HOURS & SCHEDULE (STRICT):\n   - Tag the \"Pickup Window\" explicitly as: Friday, Saturday, and Sunday from 11:00 AM to 8:00 PM.\n   - Tag the \"Drop Schedule\" as: Mondays at 12:00 PM.\n   - If raw text mentions \"varying hours,\" OVERRIDE it with the strict Fri-Sun schedule unless a specific holiday date is mentioned.\n\n2. INFLUENCER LOGIC (STRICT):\n   - Create a specific rule for \"Collaboration Requests\".\n   - IF follower count < 3,000: Tag as \"Automatic Polite Decline\".\n   - IF follower count > 3,000: Tag as \"Escalate to Katlyn/Media Kit Request\".\n\n3. ORDERING RULES:\n   - Tag \"Delivery Policy\": Pickup Only (Elmhurst). Exception: Orders >$100 in Queens (5% fee).\n   - Tag \"Catering\": Requires 3-4 days notice.\n   - Tag \"Menu\": Note that boxes are pre-assorted (no mix & match) unless ordering 6+ of a single flavor via DM.\n\nOutput the data in clear, semantic chunks (e.g., \"Policy: Delivery\", \"Policy: Collabs\", \"Fact: Hours\") optimized for vector retrieval."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -1104,
+        -512
+      ],
+      "id": "1794b610-df2f-4e61-8ba4-33deec0dd44d",
+      "name": "The Optimizer"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f2b17d46-de16-417c-b0c3-fc4bde7ea4de",
+              "name": "info",
+              "value": "1. BRAND IDENTITY & LOCATION Name: LoveCookies (爱LoveCookies) Owner: Katlyn (One-woman baker). Type: Micro Home Bakery. Main Location: Elmhurst, Queens, NY (Home Kitchen). Model: Weekly \"Drops\" (Pre-order sales for a limited time).  2. HOURS & ORDERING SYSTEM (SOURCE: HOTPLATE) CRITICAL: These are the STANDARD hours. Do not invent variable hours unless a specific holiday event is mentioned in the prompt. - Menu Drops: Pre-order links drop every MONDAY at 12:00 PM until sold out. - Pickup Days: Friday, Saturday, and Sunday. - Pickup Hours: 11:00 AM to 8:00 PM. - Pickup Location: Elmhurst, Queens.  3. SALES POLICIES (FAQ) - Delivery: We generally DO NOT deliver.   *Exception:* Only for large bulk orders ($100+) and ONLY if the delivery address is in Queens. There is a 5% delivery fee. - Catering / Bulk Orders: Yes, please DM. Requires 3-4 days notice for prep and baking. - Mix & Match:   *Standard Boxes:* NO, boxes come pre-assorted with the week's menu.   *Exception:* You CAN order single-flavor boxes (minimum 6 cookies) by sending a DM on Instagram.  4. COLLABORATION RULES (INFLUENCERS) - Rule 1: If they have FEWER than 3,000 followers, decline politely (\"We aren't taking gifted collabs right now\"). - Rule 2: If they have MORE than 3,000 followers, ask for a Media Kit or redirect to Katlyn's email.  5. TONE OF VOICE - Style: Sweet, enthusiastic, \"foodie\", approachable, warm. - Keywords: \"Delicious\", \"Freshly baked\", \"Sweet\", \"Drop\", \"Aww\". - Mandatory Emojis: 🍪, ✨, 💖, 🥡, 🤤.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1328,
+        -512
+      ],
+      "id": "88d938c4-a517-47b7-b4d5-80f5722ccb89",
+      "name": "business_info"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Call this tool to retrieve official information about LoveCookies. This includes:\n1. The current list of signature cookie flavors and ingredients.\n2. Rules for influencer collaborations and partnerships.\n3. Pickup locations, hours, and how the pre-order system works.\n4. Business policies regarding the website and contact methods.\nALWAYS use this tool before answering questions about the menu or collaborations.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "ig-chatbot-love",
+          "mode": "list",
+          "cachedResultName": "ig-chatbot-love"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -256,
+        528
+      ],
+      "id": "d398c233-14ba-4324-aaa7-b729b6b94903",
+      "name": "Pinecone Vector Store1",
+      "credentials": {
+        "pineconeApi": {
+          "id": "vPYFlPzDQP5mRhuq",
+          "name": "PineconeApi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        704
+      ],
+      "id": "10e753f3-0366-48c8-9de4-46e53c7d516b",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WLupf0ki2qUc8wf4",
+          "name": "personal_key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Enlace de flujo en manychat\n\n\nhttps://app.manychat.com/flowPlayerPage?share_hash=4342620_0385a658806ec1b4570ba164010cb27890c6f183",
+        "height": 448,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2176,
+        0
+      ],
+      "id": "cb656eeb-c031-48e5-8e76-6504a2f6e470",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EijWHL2vFCZA2QWjKROFQ9hA1k_yLUIf_FU-e6n2rT0",
+          "mode": "list",
+          "cachedResultName": "love-cockies-events",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EijWHL2vFCZA2QWjKROFQ9hA1k_yLUIf_FU-e6n2rT0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EijWHL2vFCZA2QWjKROFQ9hA1k_yLUIf_FU-e6n2rT0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -400,
+        480
+      ],
+      "id": "568c9e38-700f-4bfe-82a6-62232da64ac0",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EIucXJJvZpdrJcEL",
+          "name": "Google Sheets account 6"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send respond ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Local n8n memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set your system promt for AI": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Getting message from Instagram": {
+      "main": [
+        [
+          {
+            "node": "Set your system promt for AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "business_info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "The Optimizer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "The Optimizer": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "business_info": {
+      "main": [
+        [
+          {
+            "node": "The Optimizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "48897624-aaa3-4053-9756-052ec450d9e3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a6f63662983a1273c15846574bba453bc686f44c76d07f99c06c9a03239cfc10"
+  },
+  "id": "lzX6aQ2HI9tcRqMX",
+  "tags": []
+}
